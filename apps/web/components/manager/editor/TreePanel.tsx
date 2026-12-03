@@ -317,11 +317,10 @@ export function TreePanel({
       <li key={key}>
         <div
           data-outline-selected={selected || undefined}
-          className={`relative flex h-7 items-center gap-1 rounded-md pr-1 transition-colors ${
-            selected
-              ? 'bg-[var(--ui-primary-soft)]'
-              : 'hover:bg-[var(--ui-glass)]'
-          }`}
+          className={`relative flex h-7 items-center gap-1 rounded-md pr-1 transition-colors ${selected
+            ? 'bg-[var(--ui-primary-soft)]'
+            : 'hover:bg-[var(--ui-glass)]'
+            }`}
           style={{ paddingLeft: PAD + depth * INDENT }}
         >
           {Array.from({ length: depth }, (_, level) => (
@@ -341,18 +340,16 @@ export function TreePanel({
           >
             <span
               aria-hidden
-              className={`size-1.5 shrink-0 rounded-full ${
-                selected ? 'bg-[var(--ui-primary)]' : 'bg-[var(--ui-faint)]'
-              }`}
+              className={`size-1.5 shrink-0 rounded-full ${selected ? 'bg-[var(--ui-primary)]' : 'bg-[var(--ui-faint)]'
+                }`}
             />
             <span
-              className={`truncate text-[0.8125rem] ${
-                row.hidden
-                  ? 'text-[var(--ui-muted)] line-through'
-                  : selected
-                    ? 'font-medium text-[var(--ui-fg)]'
-                    : 'text-[var(--ui-fg)]'
-              }`}
+              className={`truncate text-[0.8125rem] ${row.hidden
+                ? 'text-[var(--ui-muted)] line-through'
+                : selected
+                  ? 'font-medium text-[var(--ui-fg)]'
+                  : 'text-[var(--ui-fg)]'
+                }`}
             >
               {row.label}
             </span>
@@ -406,13 +403,11 @@ export function TreePanel({
             data-outline-row={node.id}
             data-outline-selected={selected || undefined}
             {...dragProps(node, isOpen)}
-            className={`group relative flex h-8 items-center gap-1 rounded-md pr-1 transition-colors ${
-              selected
-                ? 'bg-[var(--ui-primary-soft)]'
-                : 'hover:bg-[var(--ui-glass)]'
-            } ${dragId === node.id ? 'opacity-40' : ''} ${
-              dropHere === 'inside' ? 'bg-[var(--ui-primary-soft)]' : ''
-            }`}
+            className={`group relative flex h-8 items-center gap-1 rounded-md pr-1 transition-colors ${selected
+              ? 'bg-[var(--ui-primary-soft)]'
+              : 'hover:bg-[var(--ui-glass)]'
+              } ${dragId === node.id ? 'opacity-40' : ''} ${dropHere === 'inside' ? 'bg-[var(--ui-primary-soft)]' : ''
+              }`}
             style={{ paddingLeft: indent }}
           >
             {/* Guides: one line per level, under each parent's chevron. */}
@@ -458,11 +453,10 @@ export function TreePanel({
             >
               <span
                 aria-hidden
-                className={`grid shrink-0 place-items-center ${
-                  selected
-                    ? 'text-[var(--ui-primary)]'
-                    : 'text-[var(--ui-muted)]'
-                } ${sketch ? 'w-5' : 'size-4'}`}
+                className={`grid shrink-0 place-items-center ${selected
+                  ? 'text-[var(--ui-primary)]'
+                  : 'text-[var(--ui-muted)]'
+                  } ${sketch ? 'w-5' : 'size-4'}`}
               >
                 {sketch && columnsBySketch[sketch] ? (
                   <ColumnsGlyph columns={columnsBySketch[sketch]} />
@@ -473,9 +467,8 @@ export function TreePanel({
                 )}
               </span>
               <span
-                className={`truncate text-[0.8125rem] font-medium ${
-                  inferred ? 'text-[var(--ui-muted)]' : 'text-[var(--ui-fg)]'
-                }`}
+                className={`truncate text-[0.8125rem] font-medium ${inferred ? 'text-[var(--ui-muted)]' : 'text-[var(--ui-fg)]'
+                  }`}
               >
                 {name}
               </span>
@@ -517,9 +510,8 @@ export function TreePanel({
             {(dropHere === 'before' || dropHere === 'after') && (
               <span
                 aria-hidden
-                className={`pointer-events-none absolute right-1 h-0.5 rounded-full bg-[var(--ui-primary)] ${
-                  dropHere === 'before' ? '-top-px' : '-bottom-px'
-                }`}
+                className={`pointer-events-none absolute right-1 h-0.5 rounded-full bg-[var(--ui-primary)] ${dropHere === 'before' ? '-top-px' : '-bottom-px'
+                  }`}
                 style={{ left: indent + 20 }}
               />
             )}
@@ -575,7 +567,7 @@ export function TreePanel({
       className="flex w-72 shrink-0 flex-col bg-[var(--ui-surface)]"
     >
       {top}
-      <div className="flex items-center gap-1 px-3 pt-3 pb-1">
+      <div className="flex  items-center gap-1 px-3 pt-3 pb-1">
         <span className="sc-ui-overline flex-1">Layers</span>
         {containers.length > 0 && (
           <IconButton
@@ -612,11 +604,10 @@ export function TreePanel({
           type="button"
           aria-current={pageSelected || undefined}
           onClick={actions.selectPage}
-          className={`flex h-8 shrink-0 items-center gap-2 rounded-md px-2 text-left text-[0.8125rem] font-semibold transition-colors ${
-            pageSelected
-              ? 'bg-[var(--ui-primary-soft)] text-[var(--ui-primary)]'
-              : 'hover:bg-[var(--ui-glass)]'
-          }`}
+          className={`flex h-8 shrink-0 items-center gap-2 rounded-md px-2 text-left text-[0.8125rem] font-semibold transition-colors ${pageSelected
+            ? 'bg-[var(--ui-primary-soft)] text-[var(--ui-primary)]'
+            : 'hover:bg-[var(--ui-glass)]'
+            }`}
         >
           <FileText className="size-4 shrink-0 text-[var(--ui-muted)]" />
           <span className="truncate">{title || 'Untitled page'}</span>

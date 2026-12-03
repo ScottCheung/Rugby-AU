@@ -268,13 +268,15 @@ function Field({
         <div className="flex flex-col gap-1.5">
           <span className="sc-ui-field-label">{field.label}</span>
           <div className="relative">
-            {/* The swatch is the picker: a circle at the start of the field. */}
+            {/* The swatch is the picker: a circle at the start of the field,
+                raised above the Input's action wrapper, which would
+                otherwise cover it and take its clicks. */}
             <input
               type="color"
               aria-label={`Pick ${field.label.toLowerCase()}`}
               value={/^#[0-9a-f]{6}$/i.test(hex) ? hex : '#000000'}
               onChange={(event) => onChange(event.target.value)}
-              className="absolute top-1/2 left-2 size-7 -translate-y-1/2 cursor-pointer appearance-none rounded-full border-0 bg-transparent p-0 [&::-moz-color-swatch]:rounded-full [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0"
+              className="absolute top-1/2 left-2 z-10 size-7 -translate-y-1/2 cursor-pointer appearance-none rounded-full border-0 bg-transparent p-0 [&::-moz-color-swatch]:rounded-full [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0"
             />
             {/* The error goes below, not on the Input: with no label an
                 Input only gets its wrapper while it has an error, and the
