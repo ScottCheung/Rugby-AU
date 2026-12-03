@@ -34,7 +34,7 @@ function Piece({ piece, large }: { piece: StoryPiece; large: boolean }) {
     case 'quote':
       return (
         <figure
-          className={`m-0 my-site-xs border-l-4 border-current/30 pl-site-sm ${column}`}
+          className={`m-0 my-site-xs rounded-site bg-current/[0.05] p-site-sm ${column}`}
         >
           <blockquote className="site-heading m-0 text-xl leading-snug font-semibold @xl/page:text-2xl">
             {piece.text}

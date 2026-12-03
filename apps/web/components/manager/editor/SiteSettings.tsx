@@ -134,7 +134,7 @@ export function SiteSettings({
       />
 
       {part === 'content' && (
-        <fieldset className="m-0 flex flex-col gap-2 border-0 border-t border-[var(--ui-border)] p-0 pt-4">
+        <fieldset className="m-0 flex flex-col gap-2 border-0 p-0 pt-2">
           <legend className="sc-ui-overline mb-1">Menu order</legend>
           <p className="m-0 text-xs text-[var(--ui-muted)]">
             Home is always first. Each page sets its own menu label, or hides
@@ -177,7 +177,7 @@ export function SiteSettings({
         </fieldset>
       )}
 
-      <div className="sticky -bottom-4 -mx-4 -mb-4 flex justify-end gap-2 border-t border-[var(--ui-border)] bg-[var(--ui-surface)] px-4 py-3">
+      <div className="sticky -bottom-4 -mx-4 -mb-4 flex justify-end gap-2 bg-[var(--ui-surface)] px-4 py-3">
         <Button variant="ghost" disabled={!dirty || saving} onClick={reset}>
           Reset
         </Button>

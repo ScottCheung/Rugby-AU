@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Architecture: component definitions generate the manager forms and validate the renderer; the manager saves page JSON to MongoDB, which feeds the renderer with the site theme." font-family="'Montserrat','Helvetica Neue',Arial,sans-serif">
+<title>Architecture: component definitions generate the manager forms and validate the renderer; the manager saves page JSON to MongoDB, which feeds the renderer with the site theme.</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#56547c"/></marker>
+  <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ffffff" fill-opacity="0.8"/></marker>
+  <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2680"/><stop offset="1" stop-color="#14123a"/></linearGradient>
+  <linearGradient id="dawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2f9f2"/><stop offset="1" stop-color="#e9e7f7"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#dawn)"/>
+<text x="80" y="110" font-size="52" font-weight="800" fill="#14123a">Architecture</text>
+<text x="80" y="160" font-size="26" fill="#14123a" fill-opacity="0.65">Four parts that meet only through the component registry</text>
+<g>
+  <path d="M380 470 C 480 470, 500 330, 590 330" fill="none" stroke="#56547c" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow)"/>
+  <rect x="362" y="338" width="216" height="44" rx="22" fill="#e9e7f7"/><text x="470" y="368" text-anchor="middle" font-size="22" font-weight="600" fill="#1d1a5e">generates forms</text>
+</g>
+<g>
+  <path d="M380 530 C 480 530, 500 690, 590 690" fill="none" stroke="#56547c" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow)"/>
+  <rect x="398" y="638" width="144" height="44" rx="22" fill="#e9e7f7"/><text x="470" y="668" text-anchor="middle" font-size="22" font-weight="600" fill="#1d1a5e">validates</text>
+</g>
+<g>
+  <path d="M930 330 C 1030 330, 1050 470, 1150 470" fill="none" stroke="#56547c" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow)"/>
+  <rect x="932" y="348" width="216" height="44" rx="22" fill="#e9e7f7"/><text x="1040" y="378" text-anchor="middle" font-size="22" font-weight="600" fill="#1d1a5e">saves page JSON</text>
+</g>
+<g>
+  <path d="M1150 530 C 1050 530, 1030 690, 930 690" fill="none" stroke="#56547c" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow)"/>
+  <rect x="938" y="628" width="204" height="44" rx="22" fill="#e9e7f7"/><text x="1040" y="658" text-anchor="middle" font-size="22" font-weight="600" fill="#1d1a5e">published JSON</text>
+</g>
+<g>
+  <path d="M760 380 L 760 630" fill="none" stroke="#56547c" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 12" marker-end="url(#arrow)"/>
+  <rect x="628" y="483" width="264" height="44" rx="22" fill="#e9e7f7"/><text x="760" y="513" text-anchor="middle" font-size="22" font-weight="600" fill="#1d1a5e">live preview iframe</text>
+</g>
+<g>
+  <path d="M1210 790 C 1100 800, 1000 760, 930 730" fill="none" stroke="#56547c" stroke-width="4" stroke-linecap="round"  marker-end="url(#arrow)"/>
+  
+</g>
+<g>
+  <rect x="80" y="420" width="300" height="160" rx="28" fill="#1d1a5e"/>
+  <text x="230" y="494" text-anchor="middle" font-size="34" font-weight="700" fill="#ffffff">Definitions</text>
+  <text x="230" y="534" text-anchor="middle" font-size="22" fill="#ffffff" fill-opacity="0.7">Zod schema + registry</text>
+</g>
+<g>
+  <rect x="590" y="250" width="340" height="140" rx="28" fill="#ffffff"/>
+  <text x="760" y="314" text-anchor="middle" font-size="34" font-weight="700" fill="#14123a">Manager</text>
+  <text x="760" y="354" text-anchor="middle" font-size="22" fill="#14123a" fill-opacity="0.7">/manager</text>
+</g>
+<g>
+  <rect x="590" y="620" width="340" height="140" rx="28" fill="#ffffff"/>
+  <text x="760" y="684" text-anchor="middle" font-size="34" font-weight="700" fill="#14123a">Renderer</text>
+  <text x="760" y="724" text-anchor="middle" font-size="22" fill="#14123a" fill-opacity="0.7">/sites/&lt;site&gt;/&lt;path&gt;</text>
+</g>
+<g>
+  <rect x="1150" y="410" width="340" height="180" rx="28" fill="#ffc82e"/>
+  <text x="1320" y="494" text-anchor="middle" font-size="34" font-weight="700" fill="#14123a">MongoDB</text>
+  <text x="1320" y="534" text-anchor="middle" font-size="22" fill="#14123a" fill-opacity="0.7">sites · pages · versions</text>
+</g>
+<g>
+  <rect x="1210" y="730" width="280" height="110" rx="28" fill="#2fbf8f"/>
+  <text x="1350" y="779" text-anchor="middle" font-size="34" font-weight="700" fill="#ffffff">Site theme</text>
+  <text x="1350" y="819" text-anchor="middle" font-size="22" fill="#ffffff" fill-opacity="0.7">→ CSS variables</text>
+</g>
+</svg>

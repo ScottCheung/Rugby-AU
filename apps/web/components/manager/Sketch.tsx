@@ -423,7 +423,7 @@ const sketches: Record<string, ReactNode> = {
       <circle cx={35} cy={36} r={1.6} opacity={0.4} />
     </>
   ),
-  // Slider indicator (lib/components/blocks/layout.ts): look, colour, place.
+  // Slider and carousel indicator (lib/components/blocks/layout.ts): look, colour, place.
   'indicator-pill': (
     <>
       <rect
@@ -475,6 +475,23 @@ const sketches: Record<string, ReactNode> = {
     >
       1<tspan opacity={0.4}> / 3</tspan>
     </text>
+  ),
+  // The carousel's scrollbar: a rail, its thumb, and the two arrows.
+  'indicator-scrollbar': (
+    <>
+      <rect x={6} y={19} width={30} height={2} rx={1} opacity={0.25} />
+      <rect x={12} y={18.5} width={12} height={3} rx={1.5} />
+      <circle cx={44} cy={20} r={4.5} opacity={0.15} />
+      <circle cx={54} cy={20} r={4.5} opacity={0.15} />
+      <path
+        d="M45 18 l-2 2 l2 2 M53 18 l2 2 l-2 2"
+        stroke="currentColor"
+        strokeWidth={1.2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+    </>
   ),
   'indicator-theme-primary': pillSketch('primary'),
   'indicator-theme-secondary': pillSketch('secondary'),

@@ -92,7 +92,7 @@ export function ManagerSidebar({
           href="/manager"
           className={`flex shrink-0 items-center gap-2.5 ${collapsed ? 'justify-center' : 'px-2'}`}
         >
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[image:var(--ui-primary-gradient)] text-[var(--ui-on-primary)] shadow-xs">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[image:var(--ui-primary-gradient)] text-[var(--ui-on-primary)]">
             <LayoutDashboard className="size-5" />
           </span>
           <AnimatePresence mode="popLayout" initial={false}>
@@ -122,7 +122,7 @@ export function ManagerSidebar({
               aria-current={item.active ? 'page' : undefined}
               className={`flex items-center gap-3 rounded-full transition-colors ${collapsed ? 'justify-center p-2.5' : 'px-4 py-3'} ${
                 item.active
-                  ? 'bg-[image:var(--ui-primary-gradient)] font-bold text-[var(--ui-on-primary)] shadow-xs'
+                  ? 'bg-[image:var(--ui-primary-gradient)] font-bold text-[var(--ui-on-primary)]'
                   : 'font-medium text-[var(--ui-muted)] hover:bg-[var(--ui-bg-secondary)] hover:text-[var(--ui-fg)]'
               }`}
             >
@@ -182,7 +182,7 @@ export function ManagerSidebar({
                   onClick={() => setView(value)}
                   className={`flex items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-semibold transition-colors ${
                     view === value
-                      ? 'bg-[image:var(--ui-primary-gradient)] text-[var(--ui-on-primary)] shadow-xs'
+                      ? 'bg-[image:var(--ui-primary-gradient)] text-[var(--ui-on-primary)]'
                       : 'text-[var(--ui-muted)] hover:text-[var(--ui-fg)]'
                   }`}
                 >

@@ -22,7 +22,7 @@ export function PreviewLoading({ className = '' }: { className?: string }) {
 export function EditorSkeleton() {
   return (
     <div className="flex h-dvh overflow-hidden" aria-busy="true">
-      <aside className="hidden w-72 shrink-0 flex-col gap-3 border-r border-[var(--ui-border)] bg-[var(--ui-surface)] p-3 md:flex">
+      <aside className="hidden w-72 shrink-0 flex-col gap-3 bg-[var(--ui-surface)] p-3 md:flex">
         <Skeleton height="2.25rem" />
         <Skeleton height="2.25rem" />
         <Skeleton width="4rem" height="0.75rem" className="mt-3" />
@@ -38,7 +38,7 @@ export function EditorSkeleton() {
       <main className="relative min-w-0 flex-1 bg-[var(--ui-bg-secondary)]">
         <PreviewLoading className="absolute inset-0" />
       </main>
-      <aside className="hidden w-[25rem] shrink-0 flex-col gap-4 border-l border-[var(--ui-border)] bg-[var(--ui-surface)] p-4 lg:flex">
+      <aside className="hidden w-[25rem] shrink-0 flex-col gap-4 bg-[var(--ui-surface)] p-4 lg:flex">
         <Skeleton width="40%" height="1rem" />
         <Skeleton height="2.5rem" />
         {[0, 1, 2].map((index) => (

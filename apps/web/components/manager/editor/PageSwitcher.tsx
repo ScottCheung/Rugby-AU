@@ -6,7 +6,7 @@ import { useEffect, useId, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { ease } from '@scottcheung/ui/motion';
-import { useScrollFade } from '../useScrollFade';
+import { useScrollFade } from '@/components/useScrollFade';
 import { listSitePagesAction } from '@/app/manager/actions';
 
 export type SwitcherSite = { slug: string; name: string; logoUrl?: string };

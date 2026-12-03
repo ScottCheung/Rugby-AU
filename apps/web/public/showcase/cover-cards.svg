@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="A sketch of the Cards component" font-family="'Montserrat','Helvetica Neue',Arial,sans-serif">
+<title>A sketch of the Cards component</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#56547c"/></marker>
+  <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ffffff" fill-opacity="0.8"/></marker>
+  <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2680"/><stop offset="1" stop-color="#14123a"/></linearGradient>
+  <linearGradient id="dawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2f9f2"/><stop offset="1" stop-color="#e9e7f7"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="#e2f9f2"/>
+<circle cx="1450" cy="120" r="260" fill="#ffffff" fill-opacity="0.25"/>
+<circle cx="140" cy="860" r="200" fill="#ffffff" fill-opacity="0.25"/>
+<rect x="170" y="170" width="380" height="560" rx="32" fill="#ffffff"/>
+<g><rect x="170" y="170" width="380" height="240" rx="32" fill="#1d1a5e"/>
+<circle cx="443.59999999999997" cy="246.8" r="28.799999999999997" fill="#ffc82e"/>
+<path d="M170 362 L 303 290 L 398 342.79999999999995 L 466.40000000000003 314 L 550 366.79999999999995 L 550 378 Q 550 410 518 410 L 202 410 Q 170 410 170 378 Z" fill="#2fbf8f" fill-opacity="0.85"/></g>
+<rect x="210" y="450" width="260" height="32" rx="16" fill="#14123a" fill-opacity="0.8"/><rect x="210" y="510" width="300" height="22" rx="11" fill="#14123a" fill-opacity="0.18"/><rect x="210" y="550" width="240" height="22" rx="11" fill="#14123a" fill-opacity="0.18"/>
+<rect x="210" y="630" width="140" height="52" rx="26" fill="#1d1a5e"/><rect x="610" y="170" width="380" height="560" rx="32" fill="#ffffff"/>
+<g><rect x="610" y="170" width="380" height="240" rx="32" fill="#7a1a2c"/>
+<circle cx="883.5999999999999" cy="246.8" r="28.799999999999997" fill="#ffc82e"/>
+<path d="M610 362 L 743 290 L 838 342.79999999999995 L 906.4000000000001 314 L 990 366.79999999999995 L 990 378 Q 990 410 958 410 L 642 410 Q 610 410 610 378 Z" fill="#2fbf8f" fill-opacity="0.85"/></g>
+<rect x="650" y="450" width="260" height="32" rx="16" fill="#14123a" fill-opacity="0.8"/><rect x="650" y="510" width="300" height="22" rx="11" fill="#14123a" fill-opacity="0.18"/><rect x="650" y="550" width="240" height="22" rx="11" fill="#14123a" fill-opacity="0.18"/>
+<rect x="650" y="630" width="140" height="52" rx="26" fill="#1d1a5e"/><rect x="1050" y="170" width="380" height="560" rx="32" fill="#ffffff"/>
+<g><rect x="1050" y="170" width="380" height="240" rx="32" fill="#0b5c3b"/>
+<circle cx="1323.6" cy="246.8" r="28.799999999999997" fill="#ffc82e"/>
+<path d="M1050 362 L 1183 290 L 1278 342.79999999999995 L 1346.4 314 L 1430 366.79999999999995 L 1430 378 Q 1430 410 1398 410 L 1082 410 Q 1050 410 1050 378 Z" fill="#2fbf8f" fill-opacity="0.85"/></g>
+<rect x="1090" y="450" width="260" height="32" rx="16" fill="#14123a" fill-opacity="0.8"/><rect x="1090" y="510" width="300" height="22" rx="11" fill="#14123a" fill-opacity="0.18"/><rect x="1090" y="550" width="240" height="22" rx="11" fill="#14123a" fill-opacity="0.18"/>
+<rect x="1090" y="630" width="140" height="52" rx="26" fill="#1d1a5e"/>
+</svg>

@@ -91,7 +91,7 @@ export function ImagePreviewPicker({
                   onChange({ url: image.url, alt: image.alt });
                   setOpen(false);
                 }}
-                className={`block w-full overflow-hidden rounded-xl ring-offset-2 transition hover:ring-2 hover:ring-[var(--ui-primary)] ${
+                className={`block w-full overflow-hidden rounded-xl ring-offset-2 transition hover:opacity-85 ${
                   image.url === value.url
                     ? 'ring-2 ring-[var(--ui-primary)]'
                     : ''

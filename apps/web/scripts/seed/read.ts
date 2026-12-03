@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { SeedEntry, SeedPage } from '../../lib/db/reset';
+import { showcasePage } from '../showcase/page';
 import { sites } from './sites';
 
 /**
@@ -24,5 +25,7 @@ export function readSeed(): { pages: SeedPage[]; entries: SeedEntry[] } {
       ...data.entries.map((entry) => ({ siteSlug: site.slug, ...entry })),
     );
   }
+  // Rugby Australia's demo page of every component (scripts/showcase).
+  pages.push({ siteSlug: 'rugby-australia', ...showcasePage() });
   return { pages, entries };
 }

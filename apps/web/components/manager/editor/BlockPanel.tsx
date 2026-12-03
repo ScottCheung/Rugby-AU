@@ -249,7 +249,7 @@ function ItemsList({
         {rows.map((row, position) => (
           <li
             key={row.key}
-            className="flex items-center gap-1 rounded-xl border border-[var(--ui-border)] py-0.5 pr-1 pl-1"
+            className="flex items-center gap-1 rounded-xl bg-[var(--ui-glass)] py-0.5 pr-1 pl-1"
           >
             <button
               type="button"

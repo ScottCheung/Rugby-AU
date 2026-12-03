@@ -13,3 +13,16 @@
 @import './styles/site/arrangements.css';
 @import './styles/site/cards.css';
 @import './styles/site/lightbox.css';
+
+/* A scroller's edge fades (components/useScrollFade.ts): registered so
+   their lengths ease in and out rather than snapping. */
+@property --fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}

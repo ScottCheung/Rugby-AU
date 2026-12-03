@@ -207,8 +207,16 @@ describe('unions and conditional fields', () => {
       ['list', 'List', []],
       ['featured', 'Featured', []],
       ['wall', 'Wall', []],
-      ['carousel', 'Carousel', ['rows']],
-      ['slider', 'Slider', ['autoplay', 'indicator', 'indicatorTheme', 'indicatorPosition']],
+      [
+        'carousel',
+        'Carousel',
+        ['rows', 'indicator', 'indicatorTheme', 'indicatorPosition'],
+      ],
+      [
+        'slider',
+        'Slider',
+        ['autoplay', 'indicator', 'indicatorTheme', 'indicatorPosition'],
+      ],
     ]);
     // Each is picked by its picture.
     expect(layout.options.every((option) => option.sketch)).toBe(true);

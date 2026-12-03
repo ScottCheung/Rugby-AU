@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="A sketch of the Text component" font-family="'Montserrat','Helvetica Neue',Arial,sans-serif">
+<title>A sketch of the Text component</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#56547c"/></marker>
+  <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ffffff" fill-opacity="0.8"/></marker>
+  <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2680"/><stop offset="1" stop-color="#14123a"/></linearGradient>
+  <linearGradient id="dawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2f9f2"/><stop offset="1" stop-color="#e9e7f7"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="#e2f9f2"/>
+<circle cx="1450" cy="120" r="260" fill="#ffffff" fill-opacity="0.25"/>
+<circle cx="140" cy="860" r="200" fill="#ffffff" fill-opacity="0.25"/>
+<rect x="300" y="190" width="1000" height="520" rx="40" fill="#ffffff"/>
+<rect x="380" y="280" width="520" height="44" rx="22" fill="#14123a" fill-opacity="0.85"/><rect x="380" y="380" width="820" height="22" rx="11" fill="#14123a" fill-opacity="0.18"/><rect x="380" y="424" width="780" height="22" rx="11" fill="#14123a" fill-opacity="0.18"/><rect x="380" y="468" width="640" height="22" rx="11" fill="#14123a" fill-opacity="0.18"/>
+<rect x="380" y="560" width="220" height="64" rx="32" fill="#1d1a5e"/>
+</svg>

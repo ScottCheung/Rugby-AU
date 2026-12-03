@@ -152,7 +152,7 @@ function Skipped({
   if (!visible && process.env.NODE_ENV !== 'development') return null;
   const label = getDefinition(node.type)?.label ?? node.type;
   return (
-    <div className="rounded border border-amber-500 bg-amber-50 p-3 font-sans text-sm text-amber-900">
+    <div className="rounded bg-amber-100 p-3 font-sans text-sm text-amber-900">
       {label} is hidden on the live page until its fields are fixed: {reason}
     </div>
   );

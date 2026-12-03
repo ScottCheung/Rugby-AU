@@ -31,10 +31,10 @@ const surfaces: Record<Props['background'], string> = {
   none: '',
   primary: 'surface-strong bg-brand text-brand-contrast',
   secondary: 'bg-surface-light',
-  // A frosted pane: a thin wash of the light surface, blurred, with a lit
-  // top edge and a soft shadow instead of a border.
+  // A frosted pane: a thin wash of the light surface, blurred. No edge or
+  // shadow: the wash itself sets it apart.
   glass:
-    'bg-[color-mix(in_oklch,var(--color-surface-light)_55%,transparent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.55),0_12px_32px_-20px_rgb(0_0_0/0.3)] backdrop-blur-xl',
+    'bg-[color-mix(in_oklch,var(--color-surface-light)_55%,transparent)] backdrop-blur-xl',
   // The photo and its overlay are layers behind the content (ImageBackdrop).
   image: 'relative isolate overflow-hidden',
 };
@@ -49,7 +49,7 @@ const overlays: Record<Overlay, { veil: string; text: string }> = {
   },
   secondary: { veil: 'bg-surface-light/85', text: '' },
   glass: {
-    veil: 'bg-[color-mix(in_oklch,var(--color-deep,#14201b)_30%,transparent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.25)] backdrop-blur-md',
+    veil: 'bg-[color-mix(in_oklch,var(--color-deep,#14201b)_30%,transparent)] backdrop-blur-md',
     text: 'surface-strong text-white',
   },
   none: { veil: '', text: 'surface-strong text-white' },
@@ -234,7 +234,7 @@ function EmptySlot({ sectionId, index }: { sectionId: string; index: number }) {
       type="button"
       data-add-slot={sectionId}
       data-slot-index={index}
-      className="flex h-full min-h-40 flex-col items-center justify-center gap-site-xs rounded-site border-2 border-dashed border-current/25 bg-current/[0.03] p-site-sm text-center hover:border-current/50"
+      className="flex h-full min-h-40 flex-col items-center justify-center gap-site-xs rounded-site bg-current/[0.05] p-site-sm text-center transition-colors hover:bg-current/10"
     >
       <span
         aria-hidden

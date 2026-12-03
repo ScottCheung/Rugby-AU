@@ -24,3 +24,9 @@ export function isValidPath(path: string): boolean {
 export function pathFromSegments(segments: string[] = []): string {
   return normalizePath(segments.join('/'));
 }
+
+/**
+ * The request header the proxy sets on the public site's requests: the
+ * address asked for, so its 404 (which gets no params) knows the site.
+ */
+export const SITE_PATH_HEADER = 'x-site-path';

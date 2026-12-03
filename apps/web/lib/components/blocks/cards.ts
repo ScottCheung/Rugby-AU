@@ -44,7 +44,11 @@ export const cards = defineBlock({
     showLabel: z
       .boolean()
       .optional()
-      .meta({ label: 'Show the label', hint: 'The category and date line.', onByDefault: true }),
+      .meta({
+        label: 'Show the label',
+        hint: 'The category and date line.',
+        onByDefault: true,
+      }),
     showText: z.boolean().meta({ label: 'Show the text' }),
     showButton: z
       .boolean()

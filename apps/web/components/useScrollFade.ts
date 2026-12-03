@@ -3,9 +3,36 @@
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 
 /**
+ * Opacity along a fade, from the edge in: an ease, not a straight ramp.
+ * A straight ramp reads as a band of wash laid over the content; easing
+ * it (slow at the edge, slow again as it meets the content) lets the
+ * content dissolve.
+ */
+const EASE: [at: number, alpha: number][] = [
+  [0, 0],
+  [0.15, 0.04],
+  [0.3, 0.14],
+  [0.45, 0.32],
+  [0.6, 0.54],
+  [0.75, 0.76],
+  [0.9, 0.93],
+  [1, 1],
+];
+const stops = (length: string, fromEnd: boolean) =>
+  (fromEnd ? [...EASE].reverse() : EASE).map(([at, alpha]) => {
+    const offset = `calc(${length} * ${at})`;
+    return `rgb(0 0 0 / ${alpha}) ${fromEnd ? `calc(100% - ${offset})` : offset}`;
+  });
+const EASED_MASK = [
+  ...stops('var(--fade-start)', false),
+  ...stops('var(--fade-end)', true),
+].join(', ');
+
+/**
  * A scroller without a scrollbar: the edge that has more to scroll to
  * fades out, the edge you are at stays crisp, and a scroller that fits
- * has no fade at all. Ported from scott-ui's ScrollableContainer.
+ * has no fade at all. Ported from scott-ui's ScrollableContainer. Shared by the
+ * manager's panels and the site's carousel.
  *
  *   const fade = useScrollFade<HTMLDivElement>('y');
  *   <div ref={fade.attach} className={`overflow-y-auto ${fade.className}`} style={fade.style}>
@@ -49,18 +76,18 @@ export function useScrollFade<T extends HTMLElement>(
     };
   }, [element, update]);
 
+  // Each edge's fade length lives in a registered custom property
+  // (--fade-start, --fade-end: app/globals.css), so it eases in as the
+  // edge gets more to scroll and out as you reach it, instead of a mask
+  // that snaps on and off.
   const direction = axis === 'y' ? 'to bottom' : 'to right';
-  const from = edge.start ? 'black 0' : `transparent 0, black ${size}px`;
-  const to = edge.end
-    ? 'black 100%'
-    : `black calc(100% - ${size}px), transparent 100%`;
-  const mask =
-    edge.start && edge.end
-      ? undefined
-      : `linear-gradient(${direction}, ${from}, ${to})`;
-  const style: CSSProperties | undefined = mask
-    ? { maskImage: mask, WebkitMaskImage: mask }
-    : undefined;
+  const style = {
+    '--fade-start': edge.start ? '0px' : `${size}px`,
+    '--fade-end': edge.end ? '0px' : `${size}px`,
+    maskImage: `linear-gradient(${direction}, ${EASED_MASK})`,
+    WebkitMaskImage: `linear-gradient(${direction}, ${EASED_MASK})`,
+    transition: '--fade-start 0.3s ease, --fade-end 0.3s ease',
+  } as CSSProperties;
 
   return { attach: setElement, className: 'scroll-fade', style };
 }

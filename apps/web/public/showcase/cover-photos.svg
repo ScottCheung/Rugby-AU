@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="A sketch of the Photos component" font-family="'Montserrat','Helvetica Neue',Arial,sans-serif">
+<title>A sketch of the Photos component</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#56547c"/></marker>
+  <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ffffff" fill-opacity="0.8"/></marker>
+  <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2680"/><stop offset="1" stop-color="#14123a"/></linearGradient>
+  <linearGradient id="dawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2f9f2"/><stop offset="1" stop-color="#e9e7f7"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="#e9e7f7"/>
+<circle cx="1450" cy="120" r="260" fill="#ffffff" fill-opacity="0.25"/>
+<circle cx="140" cy="860" r="200" fill="#ffffff" fill-opacity="0.25"/>
+<g><rect x="170" y="150" width="560" height="380" rx="24" fill="#1d1a5e"/>
+<circle cx="573.2" cy="271.6" r="45.6" fill="#ffc82e"/>
+<path d="M170 454 L 366 340 L 506 423.59999999999997 L 606.8 378 L 730 461.59999999999997 L 730 506 Q 730 530 706 530 L 194 530 Q 170 530 170 506 Z" fill="#2fbf8f" fill-opacity="0.85"/></g><g><rect x="760" y="150" width="300" height="380" rx="24" fill="#7a1a2c"/>
+<circle cx="976" cy="271.6" r="36" fill="#ffc82e"/>
+<path d="M760 454 L 865 340 L 940 423.59999999999997 L 994 378 L 1060 461.59999999999997 L 1060 506 Q 1060 530 1036 530 L 784 530 Q 760 530 760 506 Z" fill="#2fbf8f" fill-opacity="0.85"/></g><g><rect x="1090" y="150" width="340" height="230" rx="24" fill="#0b5c3b"/>
+<circle cx="1334.8" cy="223.60000000000002" r="27.599999999999998" fill="#ffc82e"/>
+<path d="M1090 334 L 1209 265 L 1294 315.6 L 1355.2 288 L 1430 338.6 L 1430 356 Q 1430 380 1406 380 L 1114 380 Q 1090 380 1090 356 Z" fill="#2fbf8f" fill-opacity="0.85"/></g>
+<g><rect x="1090" y="410" width="340" height="330" rx="24" fill="#b24a1b"/>
+<circle cx="1334.8" cy="515.6" r="39.6" fill="#ffc82e"/>
+<path d="M1090 674 L 1209 575 L 1294 647.6 L 1355.2 608 L 1430 680.5999999999999 L 1430 716 Q 1430 740 1406 740 L 1114 740 Q 1090 740 1090 716 Z" fill="#2fbf8f" fill-opacity="0.85"/></g><g><rect x="170" y="560" width="330" height="180" rx="24" fill="#2a2680"/>
+<circle cx="407.6" cy="617.6" r="21.599999999999998" fill="#ffc82e"/>
+<path d="M170 704 L 285.5 650 L 368 689.6 L 427.40000000000003 668 L 500 707.6 L 500 716 Q 500 740 476 740 L 194 740 Q 170 740 170 716 Z" fill="#2fbf8f" fill-opacity="0.85"/></g><g><rect x="530" y="560" width="530" height="180" rx="24" fill="#0b5c3b"/>
+<circle cx="911.5999999999999" cy="617.6" r="21.599999999999998" fill="#ffc82e"/>
+<path d="M530 704 L 715.5 650 L 848 689.6 L 943.4000000000001 668 L 1060 707.6 L 1060 716 Q 1060 740 1036 740 L 554 740 Q 530 740 530 716 Z" fill="#2fbf8f" fill-opacity="0.85"/></g>
+</svg>

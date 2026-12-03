@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="The same card in four site themes: Rugby Australia, Wallabies, Queensland Reds and NT Rugby." font-family="'Montserrat','Helvetica Neue',Arial,sans-serif">
+<title>The same card in four site themes: Rugby Australia, Wallabies, Queensland Reds and NT Rugby.</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#56547c"/></marker>
+  <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ffffff" fill-opacity="0.8"/></marker>
+  <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2680"/><stop offset="1" stop-color="#14123a"/></linearGradient>
+  <linearGradient id="dawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2f9f2"/><stop offset="1" stop-color="#e9e7f7"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="#ffffff"/>
+<text x="80" y="110" font-size="52" font-weight="800" fill="#14123a">Same components, four themes</text>
+<text x="80" y="160" font-size="26" fill="#14123a" fill-opacity="0.65">No component code differs between sites, only theme tokens</text>
+
+<g font-family="'Montserrat',Arial">
+  <rect x="80" y="260" width="330" height="520" rx="28" fill="#e2f9f2"/>
+  <rect x="80" y="260" width="330" height="250" rx="28" fill="#1d1a5e"/>
+  <rect x="80" y="470" width="330" height="40" fill="#1d1a5e"/>
+  <circle cx="330" cy="350" r="70" fill="#ffffff" fill-opacity="0.12"/>
+  <path d="M120 470 Q 240 360 370 440" stroke="#ffffff" stroke-opacity="0.35" stroke-width="6" fill="none"/>
+  <text x="110" y="560" font-size="32" font-weight="800" fill="#1d1a5e">Rugby Australia</text>
+  <text x="110" y="600" font-size="21" fill="#14123a" fill-opacity="0.7">Montserrat · soft corners</text>
+  <rect x="110" y="640" width="250" height="14" rx="7" fill="#14123a" fill-opacity="0.12"/>
+  <rect x="110" y="668" width="190" height="14" rx="7" fill="#14123a" fill-opacity="0.12"/>
+  <rect x="110" y="710" width="150" height="46" rx="23" fill="#1d1a5e"/>
+  <text x="185" y="741" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Read more</text>
+</g>
+<g font-family="'Oswald','Arial Narrow',Arial">
+  <rect x="450" y="260" width="330" height="520" rx="14" fill="#ffc82e"/>
+  <rect x="450" y="260" width="330" height="250" rx="14" fill="#0b5c3b"/>
+  <rect x="450" y="470" width="330" height="40" fill="#0b5c3b"/>
+  <circle cx="700" cy="350" r="70" fill="#ffffff" fill-opacity="0.12"/>
+  <path d="M490 470 Q 610 360 740 440" stroke="#ffffff" stroke-opacity="0.35" stroke-width="6" fill="none"/>
+  <text x="480" y="560" font-size="32" font-weight="800" fill="#0b5c3b">WALLABIES</text>
+  <text x="480" y="600" font-size="21" fill="#14123a" fill-opacity="0.7">Oswald · uppercase</text>
+  <rect x="480" y="640" width="250" height="14" rx="7" fill="#14123a" fill-opacity="0.12"/>
+  <rect x="480" y="668" width="190" height="14" rx="7" fill="#14123a" fill-opacity="0.12"/>
+  <rect x="480" y="710" width="150" height="46" rx="14" fill="#0b5c3b"/>
+  <text x="555" y="741" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">READ MORE</text>
+</g>
+<g font-family="'Barlow Condensed','Arial Narrow',Arial">
+  <rect x="820" y="260" width="330" height="520" rx="0" fill="#f6e7ea"/>
+  <rect x="820" y="260" width="330" height="250" rx="0" fill="#7a1a2c"/>
+  <rect x="820" y="500" width="330" height="10" fill="#7a1a2c"/>
+  <circle cx="1070" cy="350" r="70" fill="#ffffff" fill-opacity="0.12"/>
+  <path d="M860 470 Q 980 360 1110 440" stroke="#ffffff" stroke-opacity="0.35" stroke-width="6" fill="none"/>
+  <text x="850" y="560" font-size="32" font-weight="800" fill="#7a1a2c">QUEENSLAND REDS</text>
+  <text x="850" y="600" font-size="21" fill="#14123a" fill-opacity="0.7">Barlow Condensed · square</text>
+  <rect x="850" y="640" width="250" height="14" rx="7" fill="#14123a" fill-opacity="0.12"/>
+  <rect x="850" y="668" width="190" height="14" rx="7" fill="#14123a" fill-opacity="0.12"/>
+  <rect x="850" y="710" width="150" height="46" rx="0" fill="#7a1a2c"/>
+  <text x="925" y="741" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">READ MORE</text>
+</g>
+<g font-family="'Nunito',Arial">
+  <rect x="1190" y="260" width="330" height="520" rx="44" fill="#fdeee2"/>
+  <rect x="1190" y="260" width="330" height="250" rx="44" fill="#b24a1b"/>
+  <rect x="1190" y="470" width="330" height="40" fill="#b24a1b"/>
+  <circle cx="1440" cy="350" r="70" fill="#ffffff" fill-opacity="0.12"/>
+  <path d="M1230 470 Q 1350 360 1480 440" stroke="#ffffff" stroke-opacity="0.35" stroke-width="6" fill="none"/>
+  <text x="1220" y="560" font-size="32" font-weight="800" fill="#b24a1b">NT Rugby</text>
+  <text x="1220" y="600" font-size="21" fill="#14123a" fill-opacity="0.7">Nunito · round</text>
+  <rect x="1220" y="640" width="250" height="14" rx="7" fill="#14123a" fill-opacity="0.12"/>
+  <rect x="1220" y="668" width="190" height="14" rx="7" fill="#14123a" fill-opacity="0.12"/>
+  <rect x="1220" y="710" width="150" height="46" rx="23" fill="#b24a1b"/>
+  <text x="1295" y="741" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Read more</text>
+</g>
+</svg>

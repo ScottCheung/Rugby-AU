@@ -20,7 +20,7 @@ type BaseField = {
   /** Kept by the editor itself (a block's hidden articles): not drawn. */
   managed?: true;
   /** Drawn only while sibling fields have these values. */
-  showIf?: Record<string, string | boolean>;
+  showIf?: Record<string, string | boolean | readonly string[]>;
 };
 
 export const fieldGroups = ['content', 'layout', 'style'] as const;
@@ -255,7 +255,10 @@ export function isShown(
 ): boolean {
   if (field.visibility || field.managed) return false;
   if (!field.showIf) return true;
-  return Object.entries(field.showIf).every(
-    ([key, wanted]) => (siblings[key] ?? false) === wanted,
-  );
+  return Object.entries(field.showIf).every(([key, wanted]) => {
+    const value = siblings[key] ?? false;
+    return Array.isArray(wanted)
+      ? (wanted as readonly unknown[]).includes(value)
+      : value === wanted;
+  });
 }

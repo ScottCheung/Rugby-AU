@@ -16,7 +16,7 @@ import { pathKey, SchemaForm, type FieldErrors } from '../SchemaForm';
 import { DeletePageButton } from './DeletePageButton';
 import { BlockPanel } from './BlockPanel';
 import { ContainerPanel } from './ContainerPanel';
-import { useScrollFade } from '../useScrollFade';
+import { useScrollFade } from '@/components/useScrollFade';
 import { ItemPanel } from './ItemPanel';
 import type { Draft, PageErrors } from './editorReducer';
 
@@ -304,11 +304,11 @@ export function Inspector({
       className={
         wide
           ? // Over the preview, leaving a strip of it visible on the left.
-            'absolute inset-y-0 right-0 z-20 flex w-[min(60rem,calc(100%-6rem))] flex-col border-l border-[var(--ui-border)] bg-[var(--ui-surface)] shadow-[var(--ui-shadow-md)]'
-          : 'flex w-[25rem] shrink-0 flex-col border-l border-[var(--ui-border)] bg-[var(--ui-surface)]'
+            'absolute inset-y-0 right-0 z-20 flex w-[min(60rem,calc(100%-6rem))] flex-col bg-[var(--ui-surface)]'
+          : 'flex w-[25rem] shrink-0 flex-col bg-[var(--ui-surface)]'
       }
     >
-      <div className="flex items-start gap-1 border-b border-[var(--ui-border)] py-2 pr-2 pl-4">
+      <div className="flex items-start gap-1 py-2 pr-2 pl-4">
         <nav aria-label="Where you are" className="min-w-0 flex-1 py-1.5">
           <ol className="m-0 flex list-none flex-wrap items-center gap-x-1 gap-y-0.5 p-0 text-[0.8125rem]">
             {crumbs.map((crumb, index) => {
@@ -368,7 +368,7 @@ export function Inspector({
               onClick={() => onTabChange(id)}
               className={`relative flex-1 rounded-full px-3 py-1.5 text-sm font-semibold transition ${
                 id === tab
-                  ? 'bg-[var(--ui-surface)] text-[var(--ui-fg)] shadow-[var(--ui-shadow-sm)]'
+                  ? 'bg-[var(--ui-surface)] text-[var(--ui-fg)]'
                   : empty
                     ? 'text-[var(--ui-faint)] hover:text-[var(--ui-muted)]'
                     : 'text-[var(--ui-muted)] hover:text-[var(--ui-fg)]'
@@ -468,7 +468,7 @@ function PageSettings({
     onNav(next);
   };
   const menu = inMenu ? (
-    <fieldset className="m-0 flex flex-col gap-3 border-0 border-t border-[var(--ui-border)] p-0 pt-4">
+    <fieldset className="m-0 flex flex-col gap-3 border-0 p-0 pt-2">
       <legend className="sc-ui-overline mb-1">Site menu</legend>
       <Checkbox
         label="Show in the site menu"

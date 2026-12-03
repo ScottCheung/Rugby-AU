@@ -37,7 +37,7 @@ import type { ComponentNode } from '@/lib/types';
 import { drawnItems } from './blockEdit';
 import { Sketch } from '../Sketch';
 import { ComponentIcon } from './componentIcons';
-import { useScrollFade } from '../useScrollFade';
+import { useScrollFade } from '@/components/useScrollFade';
 
 /** What the tree panel can ask the editor to do. */
 export type TreeActions = {
@@ -411,9 +411,7 @@ export function TreePanel({
                 ? 'bg-[var(--ui-primary-soft)]'
                 : 'hover:bg-[var(--ui-glass)]'
             } ${dragId === node.id ? 'opacity-40' : ''} ${
-              dropHere === 'inside'
-                ? 'ring-2 ring-[var(--ui-primary)] ring-inset'
-                : ''
+              dropHere === 'inside' ? 'bg-[var(--ui-primary-soft)]' : ''
             }`}
             style={{ paddingLeft: indent }}
           >
@@ -553,7 +551,7 @@ export function TreePanel({
 
   if (collapsed)
     return (
-      <aside className="flex w-12 shrink-0 flex-col items-center gap-2 border-r border-[var(--ui-border)] bg-[var(--ui-surface)] py-3">
+      <aside className="flex w-12 shrink-0 flex-col items-center gap-2 bg-[var(--ui-surface)] py-3">
         <IconButton
           variant="ghost"
           label="Show layers"
@@ -574,7 +572,7 @@ export function TreePanel({
   return (
     <aside
       aria-label="Page layers"
-      className="flex w-72 shrink-0 flex-col border-r border-[var(--ui-border)] bg-[var(--ui-surface)]"
+      className="flex w-72 shrink-0 flex-col bg-[var(--ui-surface)]"
     >
       {top}
       <div className="flex items-center gap-1 px-3 pt-3 pb-1">

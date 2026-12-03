@@ -21,7 +21,8 @@ declare module 'zod' {
      * Show the field only while sibling fields have these values, e.g.
      * { mode: 'latest' }: an option that means nothing otherwise.
      */
-    showIf?: Record<string, string | boolean>;
+    /** Sibling values the field is shown for; a list means any of them. */
+    showIf?: Record<string, string | boolean | readonly string[]>;
     /**
      * Kept by the editor itself rather than typed into the form, e.g. the
      * articles a block hides (the eye toggle on each one).

@@ -50,7 +50,7 @@ export function MatchCard({
         <TeamBadge team={fixture.away} />
       </div>
 
-      <div className="mt-site-sm flex flex-col gap-site-xs border-t border-text/10 pt-site-sm text-[0.7rem] font-bold text-muted-text">
+      <div className="mt-site-sm flex flex-col gap-site-xs pt-site-xs text-[0.7rem] font-bold text-muted-text">
         <span className="flex items-center gap-2">
           <Clock aria-hidden className="size-3 opacity-70" />
           <time dateTime={fixture.kickoff}>
@@ -123,7 +123,7 @@ function TeamBadge({ team }: { team: Team }) {
   return (
     <span
       title={team.name}
-      className="relative grid size-11 shrink-0 place-items-center rounded-full text-xs font-black tracking-wide shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]"
+      className="relative grid size-11 shrink-0 place-items-center rounded-full text-xs font-black tracking-wide"
       style={{ background: team.colour, color: team.text }}
     >
       <span aria-hidden>{team.short}</span>

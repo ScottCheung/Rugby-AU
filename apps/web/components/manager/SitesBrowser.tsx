@@ -207,7 +207,7 @@ export function SitesBrowser({ sites }: { sites: SiteSummary[] }) {
               onBlur={() => setFocused(false)}
               placeholder="Search sites"
               aria-label="Search sites"
-              className={`sc-ui-input transition-shadow ${focused ? 'shadow-lg ring-2 ring-[var(--ui-primary)]/20' : ''}`}
+              className={'sc-ui-input'}
               // Inline: the UI library's input padding outranks utilities.
               style={{ paddingLeft: '2.75rem', paddingRight: '2.75rem' }}
             />
@@ -262,7 +262,7 @@ export function SitesBrowser({ sites }: { sites: SiteSummary[] }) {
                 <SlidersHorizontal className="size-4" />
               </IconButton>
               {filterCount > 0 && (
-                <span className="pointer-events-none absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-[var(--ui-primary)] text-[10px] font-bold text-white shadow-sm">
+                <span className="pointer-events-none absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-[var(--ui-primary)] text-[10px] font-bold text-white">
                   {filterCount}
                 </span>
               )}
@@ -369,10 +369,10 @@ export function SitesBrowser({ sites }: { sites: SiteSummary[] }) {
                   aria-pressed={on}
                   title={look.description}
                   onClick={() => toggle('look', lookIds, look.id)}
-                  className={`inline-flex items-center gap-2 border px-3 py-1.5 text-sm font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-2 px-3 py-1.5 text-sm font-semibold transition-colors ${
                     on
-                      ? 'border-[var(--ui-primary)] bg-[var(--ui-primary-soft)] text-[var(--ui-primary)]'
-                      : 'border-[var(--ui-border,rgb(0_0_0/0.1))] text-[var(--ui-muted)] hover:text-[var(--ui-fg)]'
+                      ? 'bg-[var(--ui-primary-soft)] text-[var(--ui-primary)]'
+                      : 'bg-[var(--ui-bg-secondary)] text-[var(--ui-muted)] hover:text-[var(--ui-fg)]'
                   }`}
                   style={{ borderRadius: `max(${look.radius}, 0.25rem)` }}
                 >
@@ -408,10 +408,10 @@ export function SitesBrowser({ sites }: { sites: SiteSummary[] }) {
                   type="button"
                   aria-pressed={on}
                   onClick={() => toggle('colour', colours, family)}
-                  className={`inline-flex items-center gap-2 rounded-full border py-1.5 pr-3 pl-1.5 text-sm font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-2 rounded-full py-1.5 pr-3 pl-1.5 text-sm font-semibold transition-colors ${
                     on
-                      ? 'border-[var(--ui-primary)] bg-[var(--ui-primary-soft)] text-[var(--ui-primary)]'
-                      : 'border-[var(--ui-border,rgb(0_0_0/0.1))] text-[var(--ui-muted)] hover:text-[var(--ui-fg)]'
+                      ? 'bg-[var(--ui-primary-soft)] text-[var(--ui-primary)]'
+                      : 'bg-[var(--ui-bg-secondary)] text-[var(--ui-muted)] hover:text-[var(--ui-fg)]'
                   }`}
                 >
                   {/* The sites' own brand colours in this family. */}
@@ -620,7 +620,7 @@ function Palette({ colors }: { colors: SiteSummary['colors'] }) {
         <span
           key={key}
           title={`${label} ${colors[key]}`}
-          className="size-5 rounded-full shadow-sm ring-2 ring-current/35 transition-transform hover:z-10 hover:-translate-y-0.5"
+          className="size-5 rounded-full ring-2 ring-current/35 transition-transform hover:z-10 hover:-translate-y-0.5"
           style={{ background: colors[key] }}
         />
       ))}
@@ -636,7 +636,7 @@ function LookChip({ look }: { look: SiteSummary['look'] }) {
   return (
     <span
       title={`${look.description} Headings: ${look.headingFontLabel}. Corners: ${look.radius === '0' ? 'square' : look.radius}.`}
-      className="relative z-10 inline-flex items-center gap-2 border border-current/25 bg-current/10 py-1 pr-2.5 pl-1.5 text-xs font-semibold"
+      className="relative z-10 inline-flex items-center gap-2 bg-current/10 py-1 pr-2.5 pl-1.5 text-xs font-semibold"
       // At least a hint of rounding, so a square look still reads as a chip.
       style={{ borderRadius: `max(${look.radius}, 0.2rem)` }}
     >
@@ -742,7 +742,7 @@ function CardLogo({
 /** The list view: one compact row per site, still in its own colours. */
 function SiteRow({ site }: { site: SiteSummary }) {
   return (
-    <li className="group relative flex items-center gap-4 rounded-2xl bg-[var(--ui-surface)] p-3 pr-4 transition hover:shadow-[var(--ui-shadow-md)]">
+    <li className="group relative flex items-center gap-4 rounded-2xl bg-[var(--ui-surface)] p-3 pr-4 transition-colors hover:bg-[color-mix(in_oklch,var(--ui-surface),var(--ui-fg)_4%)]">
       <span
         className="grid h-14 w-20 shrink-0 place-items-center overflow-hidden rounded-xl px-1.5 [&_img]:max-w-full! [&>span]:max-w-full!"
         style={{ background: site.colors.brand }}

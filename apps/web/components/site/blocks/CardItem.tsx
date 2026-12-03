@@ -56,7 +56,7 @@ export function CardItem({ item, style, siteSlug }: ItemProps<'cards'>) {
     <article
       data-ratio={style.ratio}
       // relative: a card's link stretches over the whole card.
-      className={`card relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-muted-text/20 bg-background text-text shadow-sm ${href ? 'card-link' : ''}`}
+      className={`card relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] text-text ${href ? 'card-link' : ''}`}
     >
       <div className="media-card overflow-hidden bg-surface-light">
         <Image src={image.url} alt={image.alt} />

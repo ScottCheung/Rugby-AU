@@ -1,6 +1,5 @@
 'use client';
 
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   useCallback,
   useEffect,
@@ -8,9 +7,15 @@ import {
   useState,
   useSyncExternalStore,
   type CSSProperties,
-  type MouseEvent as ReactMouseEvent,
-  type PointerEvent as ReactPointerEvent,
 } from 'react';
+import {
+  Indicator,
+  indicatorPositions,
+  type IndicatorLook,
+  type IndicatorPosition,
+  type IndicatorTheme,
+} from '../Indicator';
+import { useDragScroll } from '../useDragScroll';
 import type { Cell } from './Arrangement';
 
 const INTERVAL_MS = 6000;
@@ -33,42 +38,6 @@ const watchMotion = (onChange: () => void) => {
  * and nothing jumps. The first item is server-rendered and visible before
  * JavaScript runs.
  */
-type Indicator = 'pill' | 'dots' | 'bars' | 'numbers';
-type Theme = 'primary' | 'secondary' | 'glass' | 'none';
-type Position = 'left' | 'center' | 'right';
-
-/**
- * The controls' colours, named like a Section's background: the plate
- * behind them (none for None) and the ink of the marks and arrows.
- */
-const themes: Record<Theme, { plate: string; hover: string }> = {
-  primary: {
-    plate:
-      'bg-brand text-brand-contrast shadow-[0_8px_24px_-10px_rgb(0_0_0/0.45)]',
-    hover: 'hover:bg-white/15',
-  },
-  secondary: {
-    plate:
-      'bg-surface-light text-brand shadow-[0_8px_24px_-10px_rgb(0_0_0/0.35)]',
-    hover: 'hover:bg-brand/10',
-  },
-  glass: {
-    plate:
-      'bg-white/15 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.22)] backdrop-blur-xl',
-    hover: 'hover:bg-white/15',
-  },
-  none: {
-    plate: 'text-white [filter:drop-shadow(0_1px_3px_rgb(0_0_0/0.5))]',
-    hover: 'hover:bg-white/15',
-  },
-};
-
-const positions: Record<Position, string> = {
-  left: 'justify-start',
-  center: 'justify-center',
-  right: 'justify-end',
-};
-
 /**
  * Room a slide keeps under its content for controls on the left or in the
  * middle, where they would otherwise sit on a hero's caption (HeroItem
@@ -86,20 +55,17 @@ export function Slider({
 }: {
   label: string;
   autoplay: boolean;
-  indicator?: Indicator;
-  theme?: Theme;
-  position?: Position;
+  indicator?: IndicatorLook;
+  theme?: IndicatorTheme;
+  position?: IndicatorPosition;
   cells: Cell[];
 }) {
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [dragging, setDragging] = useState(false);
   const still = useSyncExternalStore(watchMotion, prefersStill, () => true);
   const count = cells.length;
   const current = count > 0 ? Math.min(index, count - 1) : 0;
-  // Moving on by itself right now: the bars then fill up as time runs.
-  const running = autoplay && !paused && !dragging && !still && count > 1;
 
   /** Scroll the track to a slide; the scroll handler then sets the index. */
   const go = useCallback(
@@ -139,66 +105,35 @@ export function Slider({
     return () => observer.disconnect();
   }, []);
 
+  // A mouse drags the track like a finger would (snapping is off while
+  // it moves); then the nearest slide, or the next one after a quick
+  // flick, settles into place.
+  const { dragging, handlers } = useDragScroll(
+    track,
+    ({ dx, speed, startLeft }) => {
+      const element = track.current;
+      if (!element) return;
+      const width = element.clientWidth;
+      const from = Math.round(startLeft / width);
+      const target =
+        speed > 0.4 || Math.abs(dx) > width * 0.2
+          ? from + (dx < 0 ? 1 : -1)
+          : from;
+      element.scrollTo({
+        left: Math.max(0, Math.min(count - 1, target)) * width,
+        behavior: 'smooth',
+      });
+    },
+  );
+  // Moving on by itself right now: the bars then fill up as time runs.
+  const running = autoplay && !paused && !dragging && !still && count > 1;
+
   // A fresh timer per slide, so a swipe or click restarts the clock.
   useEffect(() => {
     if (!running) return;
     const timer = window.setTimeout(() => go(current + 1), INTERVAL_MS);
     return () => window.clearTimeout(timer);
   }, [running, current, go]);
-
-  // A mouse drags the track like a finger would (touch and trackpads
-  // scroll it natively). Snapping is off while dragging, then the nearest
-  // slide, or the next one after a quick flick, settles into place.
-  const drag = useRef<{ x: number; left: number; t: number } | null>(null);
-  const moved = useRef(false);
-  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const element = track.current;
-    if (event.pointerType !== 'mouse' || event.button !== 0 || !element) return;
-    drag.current = {
-      x: event.clientX,
-      left: element.scrollLeft,
-      t: event.timeStamp,
-    };
-    moved.current = false;
-  };
-  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const element = track.current;
-    const start = drag.current;
-    if (!element || !start) return;
-    const dx = event.clientX - start.x;
-    if (!moved.current) {
-      if (Math.abs(dx) < 6) return;
-      moved.current = true;
-      setDragging(true);
-      element.setPointerCapture(event.pointerId);
-    }
-    element.scrollLeft = start.left - dx;
-  };
-  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const element = track.current;
-    const start = drag.current;
-    drag.current = null;
-    if (!element || !start || !moved.current) return;
-    setDragging(false);
-    const dx = event.clientX - start.x;
-    const width = element.clientWidth;
-    const from = Math.round(start.left / width);
-    const flick = Math.abs(dx) / Math.max(1, event.timeStamp - start.t) > 0.4;
-    const target =
-      flick || Math.abs(dx) > width * 0.2 ? from + (dx < 0 ? 1 : -1) : from;
-    element.scrollTo({
-      left: Math.max(0, Math.min(count - 1, target)) * width,
-      behavior: 'smooth',
-    });
-  };
-  // A drag must not also follow the link it started on.
-  const onClickCapture = (event: ReactMouseEvent) => {
-    if (moved.current) {
-      event.preventDefault();
-      event.stopPropagation();
-      moved.current = false;
-    }
-  };
 
   return (
     <div
@@ -223,13 +158,7 @@ export function Slider({
       <div
         ref={track}
         onScroll={onScroll}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        onClickCapture={onClickCapture}
-        onDragStart={(event) => event.preventDefault()}
-        data-dragging={dragging || undefined}
+        {...handlers}
         className="arrange-slider"
       >
         {cells.map(({ key, mark, node }, slide) => {
@@ -266,17 +195,16 @@ export function Slider({
           }
         >
           <div
-            className={`mx-auto flex w-full max-w-6xl ${positions[position]}`}
+            className={`mx-auto flex w-full max-w-6xl ${indicatorPositions[position]}`}
             style={{ paddingInline: 'var(--hero-pad-x, var(--hero-pad))' }}
           >
-            <Controls
-              indicator={indicator}
-              theme={themes[theme]}
-              bare={theme === 'none'}
+            <Indicator
+              look={indicator}
+              theme={theme}
+              surface="media"
               running={running}
               count={count}
               current={current}
-              keys={cells.map((cell) => cell.key)}
               go={go}
             />
           </div>
@@ -284,140 +212,4 @@ export function Slider({
       )}
     </div>
   );
-}
-
-/**
- * The controls in one of four looks, each on the theme's plate:
- *
- *   pill     arrows either side of the dots; the current dot is a dash
- *   dots     the dots alone
- *   bars     a bar per slide that fills as the slide's time runs out
- *   numbers  arrows either side of "01 — 03"
- *
- * Every look has a button per slide or arrows, so each works by keyboard.
- */
-function Controls({
-  indicator,
-  theme,
-  bare,
-  running,
-  count,
-  current,
-  keys,
-  go,
-}: {
-  indicator: Indicator;
-  theme: (typeof themes)[Theme];
-  /** No plate: the marks sit on the slide itself. */
-  bare: boolean;
-  running: boolean;
-  count: number;
-  current: number;
-  keys: string[];
-  go: (index: number) => void;
-}) {
-  const arrow = (side: 'prev' | 'next') => (
-    <button
-      type="button"
-      aria-label={side === 'prev' ? 'Previous' : 'Next'}
-      onClick={() => go(side === 'prev' ? current - 1 : current + 1)}
-      className={`grid size-9 place-items-center rounded-full transition-colors ${theme.hover}`}
-    >
-      {side === 'prev' ? (
-        <ChevronLeft className="size-[1.1rem]" strokeWidth={2.25} />
-      ) : (
-        <ChevronRight className="size-[1.1rem]" strokeWidth={2.25} />
-      )}
-    </button>
-  );
-  const label = (dot: number) => `Show ${dot + 1} of ${count}`;
-  const dots = (size: 'sm' | 'md') =>
-    keys.map((key, dot) => (
-      // A larger hit area than the dot it holds.
-      <button
-        key={key}
-        type="button"
-        aria-label={label(dot)}
-        aria-current={dot === current || undefined}
-        onClick={() => go(dot)}
-        className="group grid h-6 place-items-center"
-      >
-        <span
-          className={`block rounded-full bg-current transition-all duration-300 ${
-            size === 'sm' ? 'h-1.5' : 'h-2'
-          } ${
-            dot === current
-              ? size === 'sm'
-                ? 'w-5'
-                : 'w-6'
-              : `${size === 'sm' ? 'w-1.5' : 'w-2'} opacity-40 group-hover:opacity-75`
-          }`}
-        />
-      </button>
-    ));
-  const pad = (padded: string) => (bare ? '' : padded);
-  const plate = `pointer-events-auto flex items-center rounded-full ${theme.plate}`;
-  const two = (value: number) => String(value).padStart(2, '0');
-
-  switch (indicator) {
-    case 'dots':
-      return (
-        <div className={`${plate} gap-2 ${pad('px-3.5 py-1.5')}`}>
-          {dots('md')}
-        </div>
-      );
-    case 'bars':
-      return (
-        <div className={`${plate} gap-1.5 ${pad('px-4 py-1.5')}`}>
-          {keys.map((key, bar) => (
-            <button
-              key={key}
-              type="button"
-              aria-label={label(bar)}
-              aria-current={bar === current || undefined}
-              onClick={() => go(bar)}
-              className="group grid h-6 w-9 place-items-center @md:w-12"
-            >
-              <span className="relative block h-[3px] w-full overflow-hidden rounded-full">
-                <span className="absolute inset-0 bg-current opacity-30 transition-opacity group-hover:opacity-50" />
-                {bar < current && (
-                  <span className="absolute inset-0 bg-current" />
-                )}
-                {bar === current && (
-                  <span
-                    // A new element per slide (and per resume), so the
-                    // fill starts again from empty.
-                    key={`${current}-${running}`}
-                    className={`absolute inset-0 origin-left bg-current ${running ? 'slider-fill' : ''}`}
-                  />
-                )}
-              </span>
-            </button>
-          ))}
-        </div>
-      );
-    case 'numbers':
-      return (
-        <div className={`${plate} gap-0.5 ${pad('p-1')}`}>
-          {arrow('prev')}
-          <span
-            aria-live="polite"
-            className="flex items-center gap-2 px-1.5 text-sm font-semibold tabular-nums"
-          >
-            {two(current + 1)}
-            <span aria-hidden className="h-px w-5 bg-current opacity-40" />
-            <span className="opacity-55">{two(count)}</span>
-          </span>
-          {arrow('next')}
-        </div>
-      );
-    default:
-      return (
-        <div className={`${plate} gap-0.5 ${pad('p-1')}`}>
-          {arrow('prev')}
-          <div className="flex items-center gap-1.5 px-1">{dots('sm')}</div>
-          {arrow('next')}
-        </div>
-      );
-  }
 }

@@ -58,7 +58,7 @@ export function AddBlockDialog({
                     key={starter.id}
                     type="button"
                     onClick={() => onPick(starter)}
-                    className="flex flex-col items-stretch gap-2 rounded-xl border border-[var(--ui-border)] p-3 text-left transition hover:border-[var(--ui-primary)] hover:bg-[var(--ui-primary-soft)]"
+                    className="flex flex-col items-stretch gap-2 rounded-xl bg-[var(--ui-glass)] p-3 text-left transition-colors hover:bg-[var(--ui-primary-soft)]"
                   >
                     <span className="block rounded-lg bg-[var(--ui-glass)] px-6 py-2 text-[var(--ui-muted)]">
                       <Sketch name={starter.sketch} />

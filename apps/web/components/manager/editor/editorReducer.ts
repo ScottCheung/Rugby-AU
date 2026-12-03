@@ -88,6 +88,12 @@ export type EditorAction =
   | { type: 'undo' }
   | { type: 'redo' }
   | { type: 'saveFailed'; issues: TreeIssue[]; pageErrors: PageErrors }
+  /**
+   * The draft that was sent has been stored. The editor keeps its own
+   * draft: the server's copy is trimmed, and replacing the draft with it
+   * would drop a trailing space, or anything typed while the save was on
+   * its way.
+   */
   | { type: 'saved'; draft: Draft }
   /** The server replaced the draft (publish, discard, restore): start afresh. */
   | { type: 'loaded'; draft: Draft };
@@ -142,13 +148,30 @@ export function differsFromPublished(
 export const isDirty = (state: EditorState) =>
   JSON.stringify(state.draft) !== state.savedSnapshot;
 
+const issueKey = (issue: TreeIssue) =>
+  `${issue.nodeId ?? ''}|${issue.path.join('.')}`;
+
 /**
- * Validate the draft after every change, so a field shows its error as soon
- * as it becomes invalid and loses it as soon as it is fixed.
+ * Re-validate after every change, but only to clear problems: a field
+ * loses its error as soon as it is fixed, while a field that is merely
+ * still empty (a block or item just added) is not flagged until a save
+ * or publish reports it. Flagging it straight away shows "required" on
+ * fields nobody has typed in yet.
  */
-function recheck(state: EditorState): EditorState {
+function recheck(state: EditorState, shown: TreeIssue[]): EditorState {
+  if (shown.length === 0) return { ...state, issues: [] };
   const result = validateTree(state.draft.tree);
-  return { ...state, issues: result.ok ? [] : result.issues };
+  if (result.ok) return { ...state, issues: [] };
+  const keys = shown.map(issueKey);
+  // Still failing where it was already shown (or somewhere inside it).
+  const issues = result.issues.filter((issue) => {
+    const key = issueKey(issue);
+    return keys.some(
+      (old) =>
+        key === old || key.startsWith(old.endsWith('|') ? old : `${old}.`),
+    );
+  });
+  return { ...state, issues };
 }
 
 /** Apply a new draft and record the old one for undo. */
@@ -158,15 +181,18 @@ function commit(
   editKey: string | null = null,
 ): EditorState {
   const sameEdit = editKey !== null && editKey === state.lastEditKey;
-  return recheck({
-    ...state,
-    draft,
-    past: sameEdit
-      ? state.past
-      : [...state.past, state.draft].slice(-HISTORY_LIMIT),
-    future: [],
-    lastEditKey: editKey,
-  });
+  return recheck(
+    {
+      ...state,
+      draft,
+      past: sameEdit
+        ? state.past
+        : [...state.past, state.draft].slice(-HISTORY_LIMIT),
+      future: [],
+      lastEditKey: editKey,
+    },
+    state.issues,
+  );
 }
 
 /** Keep the selection only if that node (and item) still exists. */
@@ -178,7 +204,12 @@ function keepSelection(state: EditorState): EditorState {
   if (!node) return { ...state, selectedId: null, selectedItem: null };
   const item = state.selectedItem;
   if (item && 'index' in item) {
-    const list = node.props[item.field];
+    // Written items live in the block's `content` (content.items); older
+    // list props sit on props itself.
+    const content = node.props.content as Record<string, unknown> | undefined;
+    const list = Array.isArray(node.props[item.field])
+      ? node.props[item.field]
+      : content?.[item.field];
     if (!Array.isArray(list) || item.index >= list.length)
       return { ...state, selectedItem: null };
   }
@@ -279,26 +310,32 @@ export function editorReducer(
       const previous = state.past.at(-1);
       if (!previous) return state;
       return keepSelection(
-        recheck({
-          ...state,
-          draft: previous,
-          past: state.past.slice(0, -1),
-          future: [draft, ...state.future],
-          lastEditKey: null,
-        }),
+        recheck(
+          {
+            ...state,
+            draft: previous,
+            past: state.past.slice(0, -1),
+            future: [draft, ...state.future],
+            lastEditKey: null,
+          },
+          state.issues,
+        ),
       );
     }
     case 'redo': {
       const [next, ...rest] = state.future;
       if (!next) return state;
       return keepSelection(
-        recheck({
-          ...state,
-          draft: next,
-          past: [...state.past, draft],
-          future: rest,
-          lastEditKey: null,
-        }),
+        recheck(
+          {
+            ...state,
+            draft: next,
+            past: [...state.past, draft],
+            future: rest,
+            lastEditKey: null,
+          },
+          state.issues,
+        ),
       );
     }
     case 'saveFailed':
@@ -312,7 +349,6 @@ export function editorReducer(
     case 'saved':
       return {
         ...state,
-        draft: action.draft,
         savedSnapshot: JSON.stringify(action.draft),
         issues: [],
         pageErrors: {},

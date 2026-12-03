@@ -274,11 +274,14 @@ function Field({
               aria-label={`Pick ${field.label.toLowerCase()}`}
               value={/^#[0-9a-f]{6}$/i.test(hex) ? hex : '#000000'}
               onChange={(event) => onChange(event.target.value)}
-              className="absolute top-1/2 left-2 size-7 -translate-y-1/2 cursor-pointer appearance-none rounded-full border-0 bg-transparent p-0 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)] [&::-moz-color-swatch]:rounded-full [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0"
+              className="absolute top-1/2 left-2 size-7 -translate-y-1/2 cursor-pointer appearance-none rounded-full border-0 bg-transparent p-0 [&::-moz-color-swatch]:rounded-full [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0"
             />
+            {/* The error goes below, not on the Input: with no label an
+                Input only gets its wrapper while it has an error, and the
+                re-wrap would remount it and drop focus mid-typing. */}
             <Input
               aria-label={field.label}
-              error={error}
+              aria-invalid={Boolean(error) || undefined}
               value={hex}
               placeholder="#1f6f43"
               onChange={(event) => onChange(event.target.value)}
@@ -286,6 +289,7 @@ function Field({
             />
           </div>
           <Hint text={field.hint} />
+          {error && <span className="sc-ui-error">{error}</span>}
           {removeButton}
         </div>
       );
@@ -300,7 +304,7 @@ function Field({
             {/* A thumbnail of the image at the start of the field. */}
             <span
               aria-hidden
-              className="absolute top-1/2 left-2 grid size-7 -translate-y-1/2 place-items-center overflow-hidden rounded-md bg-[var(--ui-surface)] p-0.5 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)]"
+              className="absolute top-1/2 left-2 grid size-7 -translate-y-1/2 place-items-center overflow-hidden rounded-md bg-[var(--ui-surface)] p-0.5"
             >
               {url ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -311,7 +315,7 @@ function Field({
             </span>
             <Input
               aria-label={field.label}
-              error={error}
+              aria-invalid={Boolean(error) || undefined}
               value={url}
               placeholder={field.placeholder ?? 'https://… or /images/…'}
               onChange={(event) => onChange(event.target.value)}
@@ -330,6 +334,7 @@ function Field({
             </span>
           )}
           <Hint text={field.hint} />
+          {error && <span className="sc-ui-error">{error}</span>}
           {removeButton}
         </div>
       );

@@ -185,14 +185,27 @@
 /* A strip of cards that scrolls sideways. The scrollbar is hidden; touch
    devices (tablets, phones) snap to a card, a mouse scrolls freely. The
    strip may reach the screen edges (padding keeps the first card in line
-   with the text above it, see Carousel). */
+   with the text above it, see Carousel).
+   No `scroll-behavior: smooth` here: a drag must move the strip at once;
+   the buttons and dots ask for a smooth scroll themselves.
+   A scroller clips on both axes, so a card that lifts on hover would lose
+   its top: the strip keeps room above and below and gives it back with a
+   negative margin, so the page's spacing does not change. */
 .carousel-track {
+  --lift-room: 0.75rem;
+  position: relative;
   display: flex;
   align-items: stretch;
   gap: var(--spacing-site-md);
   overflow-x: auto;
-  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  padding-block: var(--lift-room);
+  margin-block: calc(-1 * var(--lift-room));
   scrollbar-width: none;
+}
+.carousel-track[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
 }
 .carousel-track::-webkit-scrollbar {
   display: none;

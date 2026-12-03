@@ -89,8 +89,8 @@ function Empty({
     <div
       className={
         editing
-          ? 'flex min-h-32 flex-col items-center justify-center gap-1 rounded-site border-2 border-dashed border-current/25 p-site-sm text-center text-sm opacity-75'
-          : 'rounded-site border border-dashed border-current/25 p-site-sm text-sm opacity-75'
+          ? 'flex min-h-32 flex-col items-center justify-center gap-1 rounded-site bg-current/[0.05] p-site-sm text-center text-sm opacity-75'
+          : 'rounded-site bg-current/[0.05] p-site-sm text-sm opacity-75'
       }
     >
       <p className="m-0 font-semibold">{message}</p>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Adding a component: define it, draw one item, register it. The form, picker, layouts, sources and validation follow." font-family="'Montserrat','Helvetica Neue',Arial,sans-serif">
+<title>Adding a component: define it, draw one item, register it. The form, picker, layouts, sources and validation follow.</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#56547c"/></marker>
+  <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ffffff" fill-opacity="0.8"/></marker>
+  <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2680"/><stop offset="1" stop-color="#14123a"/></linearGradient>
+  <linearGradient id="dawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2f9f2"/><stop offset="1" stop-color="#e9e7f7"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#dawn)"/>
+<text x="80" y="110" font-size="52" font-weight="800" fill="#14123a">Adding a component</text>
+<text x="80" y="160" font-size="26" fill="#14123a" fill-opacity="0.65">Three files; the editor gets the rest from the definition</text>
+
+<rect x="80" y="260" width="450" height="330" rx="32" fill="#ffffff"/>
+<circle cx="150" cy="330" r="34" fill="#1d1a5e"/>
+<text x="150" y="343" text-anchor="middle" font-size="34" font-weight="800" fill="#ffffff">1</text>
+<text x="120" y="430" font-size="40" font-weight="800" fill="#14123a">Define it</text>
+<text x="120" y="478" font-family="'SFMono-Regular',Menlo,monospace" font-size="18" fill="#1d1a5e">lib/components/blocks/quotes.ts</text>
+<text x="120" y="530" font-size="23" fill="#56547c">roles · style · defaults</text>
+<rect x="570" y="260" width="450" height="330" rx="32" fill="#ffffff"/>
+<circle cx="640" cy="330" r="34" fill="#1d1a5e"/>
+<text x="640" y="343" text-anchor="middle" font-size="34" font-weight="800" fill="#ffffff">2</text>
+<text x="610" y="430" font-size="40" font-weight="800" fill="#14123a">Draw one item</text>
+<text x="610" y="478" font-family="'SFMono-Regular',Menlo,monospace" font-size="18" fill="#1d1a5e">components/site/blocks/QuoteItem.tsx</text>
+<text x="610" y="530" font-size="23" fill="#56547c">props typed from the definition</text>
+<rect x="1060" y="260" width="450" height="330" rx="32" fill="#ffffff"/>
+<circle cx="1130" cy="330" r="34" fill="#1d1a5e"/>
+<text x="1130" y="343" text-anchor="middle" font-size="34" font-weight="800" fill="#ffffff">3</text>
+<text x="1100" y="430" font-size="40" font-weight="800" fill="#14123a">Register it</text>
+<text x="1100" y="478" font-family="'SFMono-Regular',Menlo,monospace" font-size="18" fill="#1d1a5e">registry.ts · siteComponents.ts</text>
+<text x="1100" y="530" font-size="23" fill="#56547c">one line each</text>
+<rect x="80" y="650" width="1430" height="150" rx="32" fill="#1d1a5e"/>
+<text x="130" y="715" font-size="34" font-weight="800" fill="#ffffff">Free from the definition</text>
+<text x="130" y="762" font-size="25" fill="#ffffff" fill-opacity="0.75">The form · the "Add a block" picker · layouts · data sources · validation</text>
+</svg>

@@ -415,9 +415,11 @@ export function PageEditor({
   // -------------------------------------------------------------- saving
   /** Store the draft. Resolves to false (and shows why) if it was refused. */
   const saveDraft = async (): Promise<boolean> => {
-    const result = await savePageAction(page.id, draft);
+    const sent = draft;
+    const result = await savePageAction(page.id, sent);
     if (result.ok) {
-      dispatch({ type: 'saved', draft: draftFromPage(result.page) });
+      // What was sent is now stored; edits made meanwhile stay unsaved.
+      dispatch({ type: 'saved', draft: sent });
       setSavedPath(result.page.path);
       return true;
     }
@@ -626,7 +628,7 @@ export function PageEditor({
         >
           {viewing && (
             <div
-              className={`flex flex-wrap items-center gap-3 rounded-2xl bg-[var(--ui-surface)] px-4 py-2 text-sm shadow-[var(--ui-shadow-sm)] ${width === 'desktop' ? 'mx-4 mt-4' : ''}`}
+              className={`flex flex-wrap items-center gap-3 rounded-2xl bg-[var(--ui-surface)] px-4 py-2 text-sm ${width === 'desktop' ? 'mx-4 mt-4' : ''}`}
             >
               <span className="flex-1">
                 Viewing <strong>version {viewing.version}</strong> (read-only).

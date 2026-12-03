@@ -65,7 +65,7 @@ export function ContainerPanel({
                 <button
                   type="button"
                   onClick={() => onSelect(child.id)}
-                  className="flex w-full items-center gap-2 rounded-xl border border-[var(--ui-border)] px-3 py-2 text-left text-sm hover:border-[var(--ui-primary)] hover:bg-[var(--ui-primary-soft)]"
+                  className="flex w-full items-center gap-2 rounded-xl bg-[var(--ui-glass)] px-3 py-2 text-left text-sm transition-colors hover:bg-[var(--ui-primary-soft)]"
                 >
                   <ComponentIcon
                     node={child}

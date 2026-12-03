@@ -60,10 +60,7 @@ export function SiteNav({
     );
   };
   return (
-    <nav
-      aria-label="Site"
-      className="border-b border-[var(--ui-border)] px-2 pt-3 pb-2"
-    >
+    <nav aria-label="Site" className="px-2 pt-3 pb-2">
       <span className="sc-ui-overline block px-1 pb-1">Site</span>
       <ul className="m-0 list-none p-0">
         {row('site', <Settings />, 'Site settings')}

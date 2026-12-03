@@ -88,7 +88,12 @@ export function Arrangement({
       break;
     case 'carousel':
       body = (
-        <Carousel label={label}>
+        <Carousel
+          label={label}
+          indicator={layout.indicator ?? 'scrollbar'}
+          theme={layout.indicatorTheme ?? 'none'}
+          position={layout.indicatorPosition ?? 'right'}
+        >
           {layout.rows === '2'
             ? // Two rows: the strip scrolls columns of two.
               Array.from(

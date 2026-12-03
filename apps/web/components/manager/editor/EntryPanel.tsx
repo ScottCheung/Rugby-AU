@@ -156,7 +156,7 @@ export function EntryPanel({
         errors={errors}
       />
 
-      <div className="sticky bottom-0 -mx-4 -mb-4 flex flex-wrap items-center gap-2 border-t border-[var(--ui-border)] bg-[var(--ui-surface)] px-4 py-3">
+      <div className="sticky bottom-0 -mx-4 -mb-4 flex flex-wrap items-center gap-2 bg-[var(--ui-surface)] px-4 py-3">
         <Button disabled={busy || !dirty} onClick={save}>
           {published ? 'Save and update live' : 'Save'}
         </Button>

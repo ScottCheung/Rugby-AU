@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="A sketch of the Story component" font-family="'Montserrat','Helvetica Neue',Arial,sans-serif">
+<title>A sketch of the Story component</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#56547c"/></marker>
+  <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ffffff" fill-opacity="0.8"/></marker>
+  <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2680"/><stop offset="1" stop-color="#14123a"/></linearGradient>
+  <linearGradient id="dawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2f9f2"/><stop offset="1" stop-color="#e9e7f7"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="#e9e7f7"/>
+<circle cx="1450" cy="120" r="260" fill="#ffffff" fill-opacity="0.25"/>
+<circle cx="140" cy="860" r="200" fill="#ffffff" fill-opacity="0.25"/>
+<rect x="380" y="110" width="840" height="680" rx="40" fill="#ffffff"/>
+<rect x="460" y="180" width="420" height="36" rx="18" fill="#14123a" fill-opacity="0.85"/><rect x="460" y="250" width="680" height="22" rx="11" fill="#14123a" fill-opacity="0.18"/><rect x="460" y="290" width="640" height="22" rx="11" fill="#14123a" fill-opacity="0.18"/>
+<g><rect x="460" y="340" width="680" height="220" rx="24" fill="#1d1a5e"/>
+<circle cx="949.5999999999999" cy="410.4" r="26.4" fill="#ffc82e"/>
+<path d="M460 516 L 698 450 L 868 498.4 L 990.4 472 L 1140 520.4 L 1140 536 Q 1140 560 1116 560 L 484 560 Q 460 560 460 536 Z" fill="#2fbf8f" fill-opacity="0.85"/></g>
+<rect x="460" y="600" width="8" height="90" fill="#ffc82e"/><rect x="490" y="612" width="560" height="22" rx="11" fill="#14123a" fill-opacity="0.4"/><rect x="490" y="652" width="420" height="22" rx="11" fill="#14123a" fill-opacity="0.4"/>
+<rect x="460" y="730" width="600" height="22" rx="11" fill="#14123a" fill-opacity="0.18"/>
+</svg>

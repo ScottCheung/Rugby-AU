@@ -5,7 +5,8 @@ const variants = {
   // Colours from the surface it sits on (app/styles/site/base.css), so it
   // never takes the same colour as a brand Section or a hero's fade.
   primary: 'site-button hover:opacity-90',
-  outline: 'border-2 border-current hover:bg-current/10',
+  // A quieter button: a tint of the ink around it, no outline.
+  outline: 'bg-current/10 hover:bg-current/20',
 } as const;
 
 /**

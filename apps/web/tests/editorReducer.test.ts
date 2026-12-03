@@ -91,6 +91,69 @@ describe('editorReducer', () => {
     });
     expect(state.issues).toEqual([]);
   });
+
+  it('keeps a written item selected while its text is typed', () => {
+    const section = createNode('section');
+    const text = createNode('text');
+    let state = editorReducer(start(), {
+      type: 'insertNode',
+      node: { ...section, children: [text] },
+      at: { index: 0 },
+    });
+    const content = text.props.content as { items?: unknown[] };
+    const items = [...(content.items ?? []), {}];
+    state = editorReducer(state, {
+      type: 'updateProps',
+      id: text.id,
+      props: { ...text.props, content: { ...content, items } },
+      separate: true,
+    });
+    const item = { field: 'items', index: items.length - 1 };
+    state = editorReducer(state, { type: 'select', id: text.id, item });
+    for (const typed of ['H', 'Hi', 'Hi ', 'Hi  t']) {
+      state = editorReducer(state, {
+        type: 'updateProps',
+        id: text.id,
+        props: {
+          ...text.props,
+          content: {
+            ...content,
+            items: [...items.slice(0, -1), { text: typed }],
+          },
+        },
+      });
+      expect(state.selectedItem).toEqual(item);
+    }
+  });
+
+  it('does not flag an empty new item until a save reports it', () => {
+    const section = createNode('section');
+    const text = createNode('text');
+    let state = editorReducer(start(), {
+      type: 'insertNode',
+      node: { ...section, children: [text] },
+      at: { index: 0 },
+    });
+    const content = text.props.content as { items?: unknown[] };
+    state = editorReducer(state, {
+      type: 'updateProps',
+      id: text.id,
+      props: {
+        ...text.props,
+        content: { ...content, items: [...(content.items ?? []), {}] },
+      },
+    });
+    expect(state.issues).toEqual([]);
+  });
+
+  it('keeps edits made while a save was on its way', () => {
+    let state = editorReducer(start(), { type: 'setTitle', title: 'Hi ' });
+    const sent = state.draft;
+    state = editorReducer(state, { type: 'setTitle', title: 'Hi there' });
+    state = editorReducer(state, { type: 'saved', draft: sent });
+    expect(state.draft.title).toBe('Hi there');
+    expect(isDirty(state)).toBe(true);
+  });
 });
 
 describe('undo and redo', () => {

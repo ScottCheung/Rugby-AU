@@ -57,7 +57,6 @@ export default async function EditPage({
         everything: true,
       })}
 
-
       initialPanel={
         panel === 'site' || (panel && isCollection(panel)) ? panel : undefined
       }

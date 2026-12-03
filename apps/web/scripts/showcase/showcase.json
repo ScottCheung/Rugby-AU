@@ -1,0 +1,954 @@
+{
+  "path": "/showcase",
+  "title": "Showcase",
+  "description": "Every component of the site manager, in its layouts and styles, with the project’s architecture.",
+  "components": [
+    {
+      "id": "7c39451f-6581-464d-a639-5d4f3e172581",
+      "type": "section",
+      "props": {
+        "columns": "1",
+        "align": "stretch",
+        "background": "none",
+        "padding": "none",
+        "width": "full-width"
+      },
+      "children": [
+        {
+          "id": "b776077b-483c-40eb-afb9-1f76a4fb5824",
+          "type": "hero",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "Multi-Site Website Manager",
+                  "text": "One team, many rugby websites, one shared component library.",
+                  "image": {
+                    "url": "/showcase/hero-1.svg",
+                    "alt": "A rugby pitch under floodlights"
+                  }
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "slider",
+              "autoplay": false,
+              "indicatorTheme": "glass",
+              "indicatorPosition": "center"
+            },
+            "style": {
+              "height": "tall"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "5f30eac9-5df3-4d0b-841c-d45881d8e7ef",
+      "type": "section",
+      "props": {
+        "heading": "The brief",
+        "intro": "Dozens of sites, one small team, and a CMS that owns the page format.",
+        "columns": "1",
+        "align": "stretch",
+        "background": "none",
+        "padding": "md",
+        "width": "full-background"
+      },
+      "children": [
+        {
+          "id": "a4b1f605-ee41-4dfd-bbfb-91cdae120050",
+          "type": "text",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "text": "A purpose-built manager. Pages stay portable JSON. Every site renders them with one component library, in its own theme."
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "list"
+            },
+            "style": {
+              "variant": "headline"
+            }
+          }
+        },
+        {
+          "id": "0aab3600-a289-4ea0-84a2-cba39a942da6",
+          "type": "stats",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "Sites, from one app",
+                  "value": "15"
+                },
+                {
+                  "title": "Blocks, plus Section",
+                  "value": "8"
+                },
+                {
+                  "title": "Form generator",
+                  "value": "1"
+                },
+                {
+                  "title": "Off-the-shelf CMS",
+                  "value": "0"
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "grid",
+              "perRow": "4"
+            },
+            "style": {
+              "size": "l",
+              "align": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "5596c1d6-73df-4d72-9861-0032ed68f106",
+      "type": "section",
+      "props": {
+        "heading": "Architecture · 30%",
+        "intro": "Four parts. They only meet through the component registry.",
+        "columns": "2-1",
+        "align": "center",
+        "background": "image",
+        "backgroundImage": {
+          "url": "/showcase/hero-2.svg",
+          "alt": "A rugby pitch under floodlights, in green"
+        },
+        "overlay": "glass",
+        "padding": "md",
+        "width": "full-background"
+      },
+      "children": [
+        {
+          "id": "d8d3a023-2390-4d34-a44d-68c1cb7b9470",
+          "type": "photos",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "Definitions generate the forms and validate what renders",
+                  "image": {
+                    "url": "/showcase/architecture.svg",
+                    "alt": "Architecture: definitions, manager, MongoDB, renderer and site theme"
+                  }
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "list"
+            },
+            "style": {
+              "caption": true,
+              "captionAlign": "left"
+            }
+          }
+        },
+        {
+          "id": "a0e699e1-4a7f-4d8e-b42c-43bfe1b0c10d",
+          "type": "text",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "text": "## Definitions\n\nZod schemas. No React.\n\n## Manager\n\nBuilds every form from them.\n\n## Renderer\n\nValidates, then draws on the server."
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "list"
+            },
+            "style": {
+              "variant": "plain"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "3aa9073f-a010-43a5-9f12-56700b78eae0",
+      "type": "section",
+      "props": {
+        "heading": "A data model for 30+ sites",
+        "intro": "Adding a site is adding a record. No code, no deploy.",
+        "columns": "1-1",
+        "align": "center",
+        "background": "secondary",
+        "padding": "md",
+        "width": "full-padded"
+      },
+      "children": [
+        {
+          "id": "ecbd46af-e8e3-4c93-bab1-6719b8a41213",
+          "type": "photos",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "A page is a tree of Sections and blocks",
+                  "image": {
+                    "url": "/showcase/page-tree.svg",
+                    "alt": "A page tree beside its JSON"
+                  }
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "list"
+            },
+            "style": {
+              "caption": false,
+              "captionAlign": "left"
+            }
+          }
+        },
+        {
+          "id": "a25be65c-a2fc-424a-a53e-0895f34ba539",
+          "type": "text",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "text": "## Site\n\nSlug, name and theme tokens.\n\n## Page\n\nSite + path → one JSON tree: type, props, children.\n\n## Publish\n\nDraft → validated → numbered version."
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "list"
+            },
+            "style": {
+              "variant": "plain"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fd146136-c586-462a-9d26-d26c6daeeff8",
+      "type": "section",
+      "props": {
+        "heading": "Components and schemas · 30%",
+        "intro": "A block is three choices: Content × Layout × Style.",
+        "columns": "1-1",
+        "align": "center",
+        "background": "image",
+        "backgroundImage": {
+          "url": "https://images.unsplash.com/photo-1629217855633-79a6925d6c47?auto=format&fit=crop&w=1600&q=80",
+          "alt": "A floodlit stadium packed with spectators"
+        },
+        "overlay": "secondary",
+        "padding": "md",
+        "width": "full-background"
+      },
+      "children": [
+        {
+          "id": "f3e3ec4b-c0d0-4e16-b0e5-a93d08973a04",
+          "type": "photos",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "Content × Layout × Style",
+                  "image": {
+                    "url": "/showcase/component-model.svg",
+                    "alt": "Content, layout and style combine into one block"
+                  }
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "list"
+            },
+            "style": {
+              "caption": false,
+              "captionAlign": "left"
+            }
+          }
+        },
+        {
+          "id": "1797e3e1-cbff-4a3f-9cd0-6cab209c306d",
+          "type": "text",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "The brief",
+                  "text": "Card Grid = Cards × grid × written items. No new component."
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "grid"
+            },
+            "style": {
+              "variant": "quote"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "8a055657-c245-43ab-a8f0-ec9746cacab2",
+      "type": "section",
+      "props": {
+        "heading": "The library",
+        "intro": "Eight blocks and a Section. Each one is on this page.",
+        "columns": "1",
+        "align": "stretch",
+        "background": "primary",
+        "padding": "md",
+        "width": "full-background"
+      },
+      "children": [
+        {
+          "id": "c25237fc-a900-4037-be4f-475d213ed5cc",
+          "type": "cards",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "Text",
+                  "text": "Five styles, from plain to headline.",
+                  "image": {
+                    "url": "/showcase/cover-text.svg",
+                    "alt": "A sketch of the Text component"
+                  }
+                },
+                {
+                  "title": "Story",
+                  "text": "An article body, any order.",
+                  "image": {
+                    "url": "/showcase/cover-story.svg",
+                    "alt": "A sketch of the Story component"
+                  }
+                },
+                {
+                  "title": "Hero image",
+                  "text": "One slide, or a slider.",
+                  "image": {
+                    "url": "/showcase/cover-hero.svg",
+                    "alt": "A sketch of the Hero image component"
+                  }
+                },
+                {
+                  "title": "Cards",
+                  "text": "The brief’s Card Grid, and more.",
+                  "image": {
+                    "url": "/showcase/cover-cards.svg",
+                    "alt": "A sketch of the Cards component"
+                  }
+                },
+                {
+                  "title": "Photos",
+                  "text": "Their own shape, open full size.",
+                  "image": {
+                    "url": "/showcase/cover-photos.svg",
+                    "alt": "A sketch of the Photos component"
+                  }
+                },
+                {
+                  "title": "Numbers",
+                  "text": "Big numbers with labels.",
+                  "image": {
+                    "url": "/showcase/cover-stats.svg",
+                    "alt": "A sketch of the Numbers component"
+                  }
+                },
+                {
+                  "title": "Breakout",
+                  "text": "Cut-outs above the card.",
+                  "image": {
+                    "url": "/showcase/cover-people.svg",
+                    "alt": "A sketch of the Breakout component"
+                  }
+                },
+                {
+                  "title": "Matches",
+                  "text": "Live from the fixtures API.",
+                  "image": {
+                    "url": "/showcase/cover-matches.svg",
+                    "alt": "A sketch of the Matches component"
+                  }
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "grid",
+              "perRow": "4",
+              "perRowNarrow": "2"
+            },
+            "style": {
+              "look": "card",
+              "ratio": "wide",
+              "showText": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "c290a214-a8df-48da-8a6f-83c57bd74e64",
+      "type": "section",
+      "props": {
+        "heading": "Adding a component",
+        "intro": "Three files. The form, picker and validation come for free.",
+        "columns": "1",
+        "align": "stretch",
+        "background": "none",
+        "padding": "md",
+        "width": "full-background"
+      },
+      "children": [
+        {
+          "id": "6c14cfb3-6761-4050-97ce-79674191a456",
+          "type": "story",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "story": [
+                    {
+                      "kind": "image",
+                      "image": {
+                        "url": "/showcase/add-component.svg",
+                        "alt": "Define it, draw one item, register it"
+                      },
+                      "width": "wide"
+                    },
+                    {
+                      "kind": "quote",
+                      "text": "A new prop is optional or has a default, so stored pages stay valid.",
+                      "by": "README"
+                    }
+                  ]
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "list"
+            },
+            "style": {
+              "size": "standard"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "39221f04-f0cc-401c-8566-320e258c8f2b",
+      "type": "section",
+      "props": {
+        "heading": "Same code, four themes",
+        "intro": "Colours, a heading font and a corner radius. Nothing else differs.",
+        "columns": "1-2",
+        "align": "center",
+        "background": "image",
+        "backgroundImage": {
+          "url": "/showcase/hero-1.svg",
+          "alt": "A rugby pitch under floodlights"
+        },
+        "overlay": "glass",
+        "padding": "md",
+        "width": "full-background"
+      },
+      "children": [
+        {
+          "id": "b946a13f-2be2-466d-9a61-ad71c1071a42",
+          "type": "text",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "Theme tokens",
+                  "text": "Each site’s tokens become CSS variables; every component reads them.",
+                  "link": {
+                    "label": "See the Wallabies",
+                    "href": "https://rugby-site-manager.vercel.app/sites/wallabies"
+                  }
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "list"
+            },
+            "style": {
+              "variant": "plain"
+            }
+          }
+        },
+        {
+          "id": "eaa0e4e0-594a-4dda-a3de-0b8d8177de08",
+          "type": "photos",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "Rugby Australia",
+                  "image": {
+                    "url": "/showcase/shots/rugby-australia.jpg",
+                    "alt": "The Rugby Australia home page"
+                  }
+                },
+                {
+                  "title": "Wallabies",
+                  "image": {
+                    "url": "/showcase/shots/wallabies.jpg",
+                    "alt": "The Wallabies home page"
+                  }
+                },
+                {
+                  "title": "Queensland Reds",
+                  "image": {
+                    "url": "/showcase/shots/reds.jpg",
+                    "alt": "The Queensland Reds home page"
+                  }
+                },
+                {
+                  "title": "NT Rugby",
+                  "image": {
+                    "url": "/showcase/shots/nt-rugby.jpg",
+                    "alt": "The NT Rugby home page"
+                  }
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "grid",
+              "perRow": "2",
+              "perRowNarrow": "2"
+            },
+            "style": {
+              "caption": true,
+              "captionAlign": "left"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "58dc5f06-51d2-4006-816d-d219dc47d08d",
+      "type": "section",
+      "props": {
+        "heading": "Data-driven blocks",
+        "intro": "The same blocks, filled at render time: the site’s news, a mock fixtures API.",
+        "columns": "2-1",
+        "align": "stretch",
+        "background": "secondary",
+        "padding": "md",
+        "width": "full-background"
+      },
+      "children": [
+        {
+          "id": "0f27e5f4-2a5c-4305-8a47-95ef914b95fa",
+          "type": "cards",
+          "props": {
+            "content": {
+              "from": "news",
+              "mode": "latest",
+              "limit": 4
+            },
+            "layout": {
+              "arrange": "carousel",
+              "indicator": "dots",
+              "indicatorTheme": "none",
+              "indicatorPosition": "left"
+            },
+            "style": {
+              "look": "card",
+              "ratio": "wide",
+              "showText": true,
+              "showButton": false
+            }
+          }
+        },
+        {
+          "id": "cd8c4e55-27b5-4ffe-8968-e08407270f60",
+          "type": "matches",
+          "props": {
+            "content": {
+              "from": "fixtures",
+              "show": "upcoming",
+              "limit": 2
+            },
+            "layout": {
+              "arrange": "list"
+            },
+            "style": {
+              "showVenue": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "c98a5a2e-3de8-4a18-8f83-512f9857f58a",
+      "type": "section",
+      "props": {
+        "heading": "Breakout",
+        "intro": "Same items, another style. The card colour comes from the photo.",
+        "columns": "1",
+        "align": "stretch",
+        "background": "none",
+        "padding": "md",
+        "width": "full-background"
+      },
+      "children": [
+        {
+          "id": "2263e242-3da6-447e-a849-c76266613425",
+          "type": "people",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "Isaac Henry",
+                  "subtitle": "Centre",
+                  "cutout": {
+                    "url": "/players/reds/isaac-henry.webp",
+                    "alt": "Isaac Henry in the team's official squad photo"
+                  },
+                  "background": {
+                    "url": "/players/reds/isaac-henry-bg.webp",
+                    "alt": "The backdrop of Isaac Henry's squad photo"
+                  }
+                },
+                {
+                  "title": "Filipo Daugunu",
+                  "subtitle": "Utility",
+                  "cutout": {
+                    "url": "/players/reds/filipo-daugunu.webp",
+                    "alt": "Filipo Daugunu in the team's official squad photo"
+                  },
+                  "background": {
+                    "url": "/players/reds/filipo-daugunu-bg.webp",
+                    "alt": "The backdrop of Filipo Daugunu's squad photo"
+                  }
+                },
+                {
+                  "title": "Tate McDermott",
+                  "subtitle": "Halfback",
+                  "cutout": {
+                    "url": "/players/reds/tate-mcdermott.webp",
+                    "alt": "Tate McDermott in the team's official squad photo"
+                  },
+                  "background": {
+                    "url": "/players/reds/tate-mcdermott-bg.webp",
+                    "alt": "The backdrop of Tate McDermott's squad photo"
+                  }
+                },
+                {
+                  "title": "Carter Gordon",
+                  "subtitle": "Flyhalf",
+                  "cutout": {
+                    "url": "/players/reds/carter-gordon.webp",
+                    "alt": "Carter Gordon in the team's official squad photo"
+                  },
+                  "background": {
+                    "url": "/players/reds/carter-gordon-bg.webp",
+                    "alt": "The backdrop of Carter Gordon's squad photo"
+                  }
+                },
+                {
+                  "title": "Lachie Anderson",
+                  "subtitle": "Outside back",
+                  "cutout": {
+                    "url": "/players/reds/lachie-anderson.webp",
+                    "alt": "Lachie Anderson in the team's official squad photo"
+                  },
+                  "background": {
+                    "url": "/players/reds/lachie-anderson-bg.webp",
+                    "alt": "The backdrop of Lachie Anderson's squad photo"
+                  }
+                },
+                {
+                  "title": "Josh Nasser",
+                  "subtitle": "Hooker",
+                  "cutout": {
+                    "url": "/players/reds/josh-nasser.webp",
+                    "alt": "Josh Nasser in the team's official squad photo"
+                  },
+                  "background": {
+                    "url": "/players/reds/josh-nasser-bg.webp",
+                    "alt": "The backdrop of Josh Nasser's squad photo"
+                  }
+                },
+                {
+                  "title": "Harry Wilson",
+                  "subtitle": "Back row",
+                  "cutout": {
+                    "url": "/players/reds/harry-wilson.webp",
+                    "alt": "Harry Wilson in the team's official squad photo"
+                  },
+                  "background": {
+                    "url": "/players/reds/harry-wilson-bg.webp",
+                    "alt": "The backdrop of Harry Wilson's squad photo"
+                  }
+                },
+                {
+                  "title": "Cadeyrn Neville",
+                  "subtitle": "Lock",
+                  "cutout": {
+                    "url": "/players/reds/cadeyrn-neville.webp",
+                    "alt": "Cadeyrn Neville in the team's official squad photo"
+                  },
+                  "background": {
+                    "url": "/players/reds/cadeyrn-neville-bg.webp",
+                    "alt": "The backdrop of Cadeyrn Neville's squad photo"
+                  }
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "carousel",
+              "indicator": "numbers",
+              "indicatorTheme": "none",
+              "indicatorPosition": "right"
+            },
+            "style": {
+              "backgroundHeight": "60"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "d18ea742-55de-4d25-b699-85eab8ec583a",
+      "type": "section",
+      "props": {
+        "heading": "Editor experience · 15%",
+        "intro": "Can a non-developer build a page alone?",
+        "columns": "2-1",
+        "align": "center",
+        "background": "secondary",
+        "padding": "md",
+        "width": "full-background"
+      },
+      "children": [
+        {
+          "id": "fac8acf6-9525-4246-9faa-52c040f905d7",
+          "type": "photos",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "Layers · live preview · a form from the schema",
+                  "image": {
+                    "url": "/showcase/shots/editor.jpg",
+                    "alt": "The page editor"
+                  }
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "list"
+            },
+            "style": {
+              "caption": true,
+              "captionAlign": "left"
+            }
+          }
+        },
+        {
+          "id": "ce429f57-ef87-4405-a2c1-6acce1254196",
+          "type": "text",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "text": "## Click what you see\n\nIts form opens.\n\n## Only what fits\n\nPickers hide what a block can’t use.\n\n## Safe to try\n\nUndo, drafts, restore any version."
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "list"
+            },
+            "style": {
+              "variant": "plain"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "baa6f364-c0c2-44d4-8996-135125f2808a",
+      "type": "section",
+      "props": {
+        "heading": "All five stretch goals",
+        "intro": "Done after the must-haves, not instead of them.",
+        "columns": "1",
+        "align": "stretch",
+        "background": "image",
+        "backgroundImage": {
+          "url": "/showcase/hero-3.svg",
+          "alt": "A rugby pitch under floodlights, in maroon"
+        },
+        "overlay": "glass",
+        "padding": "md",
+        "width": "full-background"
+      },
+      "children": [
+        {
+          "id": "9d3cf880-a11f-4134-bd88-b45af45e27aa",
+          "type": "stats",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "Deployed",
+                  "value": "Vercel"
+                },
+                {
+                  "title": "Data-driven blocks",
+                  "value": "API"
+                },
+                {
+                  "title": "Reorder, live preview",
+                  "value": "Drag"
+                },
+                {
+                  "title": "Draft and publish",
+                  "value": "v1…v9"
+                },
+                {
+                  "title": "Tests",
+                  "value": "229"
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "grid",
+              "perRow": "5"
+            },
+            "style": {
+              "size": "m",
+              "align": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "e370fbdd-2874-4572-89ae-b2b7cba89284",
+      "type": "section",
+      "props": {
+        "heading": "Trade-offs · 10% + 15%",
+        "intro": "Typed end to end, 73 small commits, and every decision written down with its cost.",
+        "columns": "1",
+        "align": "stretch",
+        "background": "secondary",
+        "padding": "md",
+        "width": "full-background"
+      },
+      "children": [
+        {
+          "id": "f4288a9a-b0ac-42ce-a43a-b21ec0880202",
+          "type": "text",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "Zod, not JSON Schema",
+                  "text": "One schema: the type, the validation and the form."
+                },
+                {
+                  "title": "Item × layout × source",
+                  "text": "More reach per line. The cost: nested props."
+                },
+                {
+                  "title": "Preview = the real renderer",
+                  "text": "It can’t drift. The cost: drag in Layers, not on the canvas."
+                },
+                {
+                  "title": "One document per page",
+                  "text": "Portable. The cost: no shared Sections, last save wins."
+                },
+                {
+                  "title": "Next",
+                  "text": "Shared Sections, roles, version diff, image upload."
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "carousel",
+              "indicator": "dots",
+              "indicatorTheme": "none",
+              "indicatorPosition": "center"
+            },
+            "style": {
+              "variant": "quote"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "a7c176cf-0929-41ee-821e-88cb0534bb23",
+      "type": "section",
+      "props": {
+        "columns": "1",
+        "align": "stretch",
+        "background": "image",
+        "backgroundImage": {
+          "url": "https://images.unsplash.com/photo-1613425295165-dc4a15a98bbf?auto=format&fit=crop&w=1600&q=80",
+          "alt": "Junior players in black and red chasing a runner in blue"
+        },
+        "overlay": "secondary",
+        "padding": "lg",
+        "width": "full-background"
+      },
+      "children": [
+        {
+          "id": "f17c061b-9792-4f55-942f-ab6e2eb309d4",
+          "type": "text",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "Now, live in the editor",
+                  "text": "Change this page, publish it, then restore it.",
+                  "link": {
+                    "label": "Open the editor",
+                    "href": "https://rugby-site-manager.vercel.app/manager/rugby-australia"
+                  }
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "list"
+            },
+            "style": {
+              "variant": "centered"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

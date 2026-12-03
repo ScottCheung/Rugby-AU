@@ -19,7 +19,7 @@ const FADE_PX = 120;
 const TOP_BUTTON_PX = 400;
 /** Development buttons: hidden until the navbar is hovered, never in the flow. */
 const devButton =
-  'absolute top-full mt-2 hidden rounded-full border border-current/50 bg-brand px-3 py-1 text-xs font-semibold tracking-wide whitespace-nowrap uppercase text-brand-contrast opacity-0 transition-opacity group-hover:opacity-100 md:block';
+  'absolute top-full mt-2 hidden rounded-full bg-brand px-3 py-1 text-xs font-semibold tracking-wide whitespace-nowrap uppercase text-brand-contrast opacity-0 transition-opacity group-hover:opacity-100 md:block';
 
 /**
  * overlay: the first block is a full-width hero, so the header starts
@@ -227,7 +227,7 @@ export function SiteHeader({
           id="site-menu"
           aria-label="Main mobile"
           hidden={!menuOpen}
-          className="absolute inset-x-0 top-full border-t border-current/20 bg-brand text-brand-contrast shadow-lg md:hidden"
+          className="absolute inset-x-0 top-full bg-brand text-brand-contrast md:hidden"
           style={{ color: 'var(--color-brand-contrast)' }}
         >
           <Container className="py-3">
@@ -258,7 +258,7 @@ export function SiteHeader({
             type="button"
             aria-label="Back to top"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="grid size-12 place-items-center rounded-full bg-brand text-brand-contrast shadow-lg transition-all duration-300"
+            className="grid size-12 place-items-center rounded-full bg-brand text-brand-contrast transition-all duration-300"
             style={{
               opacity: showTop ? 1 : 0,
               transform: showTop ? 'translateY(0)' : 'translateY(16px)',

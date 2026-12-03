@@ -13,7 +13,7 @@ import {
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { Badge } from '@scottcheung/ui';
 import { IconButton, SegmentedControl } from '@scottcheung/ui/client';
-import { useScrollFade } from '../useScrollFade';
+import { useScrollFade } from '@/components/useScrollFade';
 import { PageSwitcher, type SwitcherSite } from './PageSwitcher';
 
 export type { Device as PreviewWidth } from './devices';

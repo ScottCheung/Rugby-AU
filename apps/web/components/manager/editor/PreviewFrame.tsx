@@ -200,9 +200,7 @@ export function PreviewFrame({
               // Desktop is the page itself, edge to edge; a tablet or a phone
               // is a framed screen.
               className={
-                width === 'desktop'
-                  ? 'bg-white'
-                  : 'rounded-xl bg-white shadow-[var(--ui-shadow-sm)] ring-1 ring-[var(--ui-border)]'
+                width === 'desktop' ? 'bg-white' : 'rounded-xl bg-white'
               }
               style={{
                 width: pageWidth,

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="An abstract backdrop of soft light in the site colours" font-family="'Montserrat','Helvetica Neue',Arial,sans-serif">
+<title>An abstract backdrop of soft light in the site colours</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#56547c"/></marker>
+  <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ffffff" fill-opacity="0.8"/></marker>
+  <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2680"/><stop offset="1" stop-color="#14123a"/></linearGradient>
+  <linearGradient id="dawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2f9f2"/><stop offset="1" stop-color="#e9e7f7"/></linearGradient>
+</defs>
+<defs>
+  <linearGradient id="h2-base" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#5e1324"/><stop offset="1" stop-color="#1c040b"/></linearGradient>
+  <linearGradient id="h2-left" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="0.6" stop-color="#000" stop-opacity="0"/></linearGradient>
+  <linearGradient id="h2-foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.4"/></linearGradient>
+  <filter id="h2-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="110"/></filter>
+  <filter id="h2-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.07 0"/></filter>
+  <radialGradient id="h2-fade" cx="0.72" cy="0.42" r="0.55"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <mask id="h2-mask"><rect width="1600" height="900" fill="url(#h2-fade)"/></mask>
+</defs>
+<rect width="1600" height="900" fill="url(#h2-base)"/>
+<g filter="url(#h2-soft)"><circle cx="1200" cy="260" r="420" fill="#b3263f" fill-opacity="0.85"/><circle cx="1520" cy="780" r="300" fill="#ffc82e" fill-opacity="0.35"/><circle cx="620" cy="-60" r="260" fill="#7a1a2c" fill-opacity="0.8"/></g>
+<g mask="url(#h2-mask)" fill="none" stroke="#fff" stroke-linecap="round"><path d="M520 180 C 900 60, 1250 140, 1700 -20" stroke-opacity="0.18" stroke-width="2"/><path d="M520 260 C 900 140, 1250 220, 1700 60" stroke-opacity="0.07" stroke-width="26"/><path d="M520 340 C 900 220, 1250 300, 1700 140" stroke-opacity="0.18" stroke-width="2"/><path d="M520 420 C 900 300, 1250 380, 1700 220" stroke-opacity="0.07" stroke-width="26"/><path d="M520 500 C 900 380, 1250 460, 1700 300" stroke-opacity="0.18" stroke-width="2"/><path d="M520 580 C 900 460, 1250 540, 1700 380" stroke-opacity="0.07" stroke-width="26"/><path d="M520 660 C 900 540, 1250 620, 1700 460" stroke-opacity="0.18" stroke-width="2"/><path d="M520 740 C 900 620, 1250 700, 1700 540" stroke-opacity="0.07" stroke-width="26"/><path d="M520 820 C 900 700, 1250 780, 1700 620" stroke-opacity="0.18" stroke-width="2"/><path d="M520 900 C 900 780, 1250 860, 1700 700" stroke-opacity="0.07" stroke-width="26"/><path d="M520 980 C 900 860, 1250 940, 1700 780" stroke-opacity="0.18" stroke-width="2"/></g>
+<rect width="1600" height="900" fill="url(#h2-left)"/>
+<rect width="1600" height="900" fill="url(#h2-foot)"/>
+<rect width="1600" height="900" filter="url(#h2-grain)"/>
+</svg>

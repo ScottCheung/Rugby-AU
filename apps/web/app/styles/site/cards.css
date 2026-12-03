@@ -3,18 +3,33 @@
  * text-on-photo, profile and notch (fixture) cards.
  */
 
-/* Cards that link somewhere lift a little and zoom their photo on hover. */
+/*
+ * A card is told apart from the page by its tint, not a border or shadow.
+ * On a tinted or brand Section the page around it is coloured already,
+ * so there the card takes the plain page colour instead.
+ */
+.card:not(.card--overlay) {
+  background: color-mix(
+    in oklch,
+    var(--color-text) 4%,
+    var(--color-background)
+  );
+}
+.bg-surface-light .card:not(.card--overlay),
+.surface-strong .card:not(.card--overlay) {
+  background: var(--color-background);
+}
+
+/* Cards that link somewhere lift a little and zoom their photo on hover
+   (no shadow: the card is set apart by its tint). */
 /* `translate`, not `transform`: cards also play a Motion entrance, which
    writes `transform` inline and would cancel a transform on hover. */
 .card-link {
-  transition:
-    translate 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: translate 0.2s ease;
 }
 .card-link:hover,
 .card-link:focus-within {
   translate: 0 -3px;
-  box-shadow: 0 12px 28px rgb(0 0 0 / 0.14);
 }
 .card-link img,
 .zoomable img {
@@ -92,7 +107,6 @@
   border-radius: var(--radius-card);
   background: var(--shade);
   color: white;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
 }
 .card--overlay[data-ratio='square'] {
   aspect-ratio: 1 / 1;

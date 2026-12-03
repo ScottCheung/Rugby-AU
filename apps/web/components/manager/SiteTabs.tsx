@@ -52,7 +52,7 @@ export function SiteTabs({
             aria-current={id === active ? 'page' : undefined}
             className={`${item} ${
               id === active
-                ? 'bg-[var(--ui-surface)] text-[var(--ui-fg)] shadow-[var(--ui-shadow-sm)]'
+                ? 'bg-[var(--ui-surface)] text-[var(--ui-fg)]'
                 : 'text-[var(--ui-muted)] hover:text-[var(--ui-fg)]'
             }`}
           >
