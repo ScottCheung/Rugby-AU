@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  BookOpen,
   Flag,
   Landmark,
   LayoutDashboard,
@@ -78,6 +79,17 @@ export function ManagerSidebar({
       icon: categoryIcons[value],
       active: onList && category === value,
     })),
+    // DEV ONLY: the component gallery (app/manager/dev-docs).
+    ...(process.env.NODE_ENV === 'development'
+      ? [
+          {
+            href: '/manager/dev-docs',
+            name: 'Developer docs',
+            icon: BookOpen,
+            active: pathname === '/manager/dev-docs',
+          },
+        ]
+      : []),
   ];
 
   return (
