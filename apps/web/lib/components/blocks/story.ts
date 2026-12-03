@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { defineBlock } from './defineBlock';
+import { surfaceSchema } from './surface';
 import { optional, required } from './roles';
 
 /**
@@ -30,6 +31,7 @@ export const story = defineBlock({
         label: 'Text size',
         optionLabels: { standard: 'Standard', large: 'Large' },
       }),
+    surface: surfaceSchema,
   }),
   defaults: {
     layout: { arrange: 'list' },

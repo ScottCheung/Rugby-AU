@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { defineBlock } from './defineBlock';
+import { surfaceSchema } from './surface';
 import { required } from './roles';
 
 /** Big numbers in the heading font, each with a label. */
@@ -35,6 +36,7 @@ export const stats = defineBlock({
           right: 'Right',
         },
       }),
+    surface: surfaceSchema,
   }),
   defaults: {
     layout: { arrange: 'grid' },

@@ -6,6 +6,7 @@ import { itemMark } from '@/lib/components/items';
 import { getBlock, type BlockType } from '@/lib/components/registry';
 import type { SiteData } from '@/lib/components/blocks/siteData';
 import type { DrawnItem } from '@/lib/components/blocks/resolve';
+import { surfaces } from '../Section';
 import { Arrangement } from './Arrangement';
 import type { ItemProps } from './types';
 
@@ -53,13 +54,15 @@ export function blockRenderer<Type extends BlockType>(
             hidden,
           }),
           node: (
-            <Item
-              item={item}
-              style={props.style as ItemProps<Type>['style']}
-              index={index}
-              siteSlug={siteSlug}
-              now={data.now}
-            />
+            <Card surface={props.style.surface}>
+              <Item
+                item={item}
+                style={props.style as ItemProps<Type>['style']}
+                index={index}
+                siteSlug={siteSlug}
+                now={data.now}
+              />
+            </Card>
           ),
         }))}
       />
@@ -68,6 +71,33 @@ export function blockRenderer<Type extends BlockType>(
   }
   Block.displayName = `Block(${type})`;
   return Block;
+}
+
+/**
+ * The card behind an item, when the block's style asks for one
+ * (lib/components/blocks/surface.ts): a Section's surface, rounded and
+ * padded. It fills its cell, so cards in a row are the same height.
+ */
+function Card({
+  surface,
+  children,
+}: {
+  surface: unknown;
+  children: ReactNode;
+}) {
+  if (
+    typeof surface !== 'string' ||
+    !(surface in surfaces) ||
+    surface === 'none'
+  )
+    return children;
+  return (
+    <div
+      className={`flex flex-col rounded-site p-site-sm @md:p-site-md ${surfaces[surface as keyof typeof surfaces]}`}
+    >
+      {children}
+    </div>
+  );
 }
 
 /**

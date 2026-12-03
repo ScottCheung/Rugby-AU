@@ -24,7 +24,7 @@ export function PhotoItem({
   const photo = <Image src={image.url} alt={image.alt} fit="natural" />;
   return (
     <figure className="m-0 flex flex-col gap-site-xs">
-      <div className="overflow-hidden rounded-[var(--radius-card)] bg-surface-light">
+      <div className="photo-frame overflow-hidden rounded-[var(--radius-card)] bg-surface-light">
         {href ? (
           <a href={href} className="zoomable block">
             {photo}

@@ -23,7 +23,7 @@
               "items": [
                 {
                   "title": "Multi-Site Website Manager",
-                  "text": "One team, many rugby websites, one shared component library.",
+                  "text": "Small team, many rugby websites, one shared component library.",
                   "image": {
                     "url": "/showcase/hero-1.svg",
                     "alt": "A rugby pitch under floodlights"
@@ -48,35 +48,13 @@
       "id": "5f30eac9-5df3-4d0b-841c-d45881d8e7ef",
       "type": "section",
       "props": {
-        "heading": "The brief",
-        "intro": "Dozens of sites, one small team, and a CMS that owns the page format.",
         "columns": "1",
         "align": "stretch",
-        "background": "none",
+        "background": "primary",
         "padding": "md",
         "width": "full-background"
       },
       "children": [
-        {
-          "id": "a4b1f605-ee41-4dfd-bbfb-91cdae120050",
-          "type": "text",
-          "props": {
-            "content": {
-              "from": "items",
-              "items": [
-                {
-                  "text": "A purpose-built manager. Pages stay portable JSON. Every site renders them with one component library, in its own theme."
-                }
-              ]
-            },
-            "layout": {
-              "arrange": "list"
-            },
-            "style": {
-              "variant": "headline"
-            }
-          }
-        },
         {
           "id": "0aab3600-a289-4ea0-84a2-cba39a942da6",
           "type": "stats",
@@ -85,20 +63,20 @@
               "from": "items",
               "items": [
                 {
-                  "title": "Sites, from one app",
-                  "value": "15"
+                  "title": "Even for Non-developer",
+                  "value": "SIMPLE"
                 },
                 {
-                  "title": "Blocks, plus Section",
-                  "value": "8"
+                  "title": "Load fast, good for every aspect",
+                  "value": "FAST"
                 },
                 {
-                  "title": "Form generator",
-                  "value": "1"
+                  "title": "Built for a lot sites",
+                  "value": "SCALABLE"
                 },
                 {
-                  "title": "Off-the-shelf CMS",
-                  "value": "0"
+                  "title": "Draft, publish, restore",
+                  "value": "SAFE"
                 }
               ]
             },
@@ -107,8 +85,81 @@
               "perRow": "4"
             },
             "style": {
-              "size": "l",
-              "align": "center"
+              "size": "m",
+              "align": "auto"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4df6394c-d693-412c-b9a4-8f37ae73ea5e",
+      "type": "section",
+      "props": {
+        "heading": "Outcome",
+        "columns": "2-1",
+        "align": "fill",
+        "background": "none",
+        "padding": "md",
+        "width": "full-background"
+      },
+      "children": [
+        {
+          "id": "45a5d6a2-b7b4-495b-a165-6354b1cdeb13",
+          "type": "photos",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "sample",
+                  "image": {
+                    "url": "/showcase/shots/rugby-australia.jpg",
+                    "alt": "The Rugby Australia home page"
+                  }
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "list"
+            },
+            "style": {
+              "caption": false,
+              "captionAlign": "left"
+            }
+          }
+        },
+        {
+          "id": "4bda6a87-26c0-414e-abf5-20ca5d0e7f31",
+          "type": "stats",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "Performance",
+                  "value": "95"
+                },
+                {
+                  "title": "Accessibility",
+                  "value": "91"
+                },
+                {
+                  "title": "SEO",
+                  "value": "91"
+                },
+                {
+                  "title": "First Contentful Paint",
+                  "value": "<0.4 s"
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "list"
+            },
+            "style": {
+              "size": "m",
+              "surface": "glass"
             }
           }
         }
@@ -118,8 +169,7 @@
       "id": "5596c1d6-73df-4d72-9861-0032ed68f106",
       "type": "section",
       "props": {
-        "heading": "Architecture · 30%",
-        "intro": "Four parts. They only meet through the component registry.",
+        "heading": "Architecture",
         "columns": "2-1",
         "align": "center",
         "background": "image",
@@ -127,7 +177,7 @@
           "url": "/showcase/hero-2.svg",
           "alt": "A rugby pitch under floodlights, in green"
         },
-        "overlay": "glass",
+        "overlay": "none",
         "padding": "md",
         "width": "full-background"
       },
@@ -152,7 +202,7 @@
               "arrange": "list"
             },
             "style": {
-              "caption": true,
+              "caption": false,
               "captionAlign": "left"
             }
           }
@@ -165,7 +215,7 @@
               "from": "items",
               "items": [
                 {
-                  "text": "## Definitions\n\nZod schemas. No React.\n\n## Manager\n\nBuilds every form from them.\n\n## Renderer\n\nValidates, then draws on the server."
+                  "text": "## Component Definitions\n\nZod schemas. No React.\n\n## Site Manager\n\nBuilds every form from them.\n\n## Persistence layer\n\nStores all data.\n\n## Renderer\n\nValidates, then draws on the server."
                 }
               ]
             },
@@ -183,13 +233,12 @@
       "id": "3aa9073f-a010-43a5-9f12-56700b78eae0",
       "type": "section",
       "props": {
-        "heading": "A data model for 30+ sites",
-        "intro": "Adding a site is adding a record. No code, no deploy.",
+        "heading": "A data model for any site",
         "columns": "1-1",
         "align": "center",
-        "background": "secondary",
+        "background": "primary",
         "padding": "md",
-        "width": "full-padded"
+        "width": "full-background"
       },
       "children": [
         {
@@ -240,19 +289,66 @@
       ]
     },
     {
+      "id": "df3818ed-9497-4fef-9dfc-cbca54701d59",
+      "type": "section",
+      "props": {
+        "columns": "1",
+        "align": "center",
+        "background": "primary",
+        "padding": "md",
+        "width": "full-background"
+      },
+      "children": [
+        {
+          "id": "69e1a1f0-00db-4fe9-8a58-7c3409e5914b",
+          "type": "stats",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "Section setups",
+                  "value": "540"
+                },
+                {
+                  "title": "Block layouts",
+                  "value": "6"
+                },
+                {
+                  "title": "Blocks",
+                  "value": "8"
+                },
+                {
+                  "title": "Combinations",
+                  "value": "25,920"
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "grid"
+            },
+            "style": {
+              "size": "l",
+              "align": "auto"
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "fd146136-c586-462a-9d26-d26c6daeeff8",
       "type": "section",
       "props": {
-        "heading": "Components and schemas · 30%",
+        "heading": "Components and schemas",
         "intro": "A block is three choices: Content × Layout × Style.",
         "columns": "1-1",
         "align": "center",
         "background": "image",
         "backgroundImage": {
-          "url": "https://images.unsplash.com/photo-1629217855633-79a6925d6c47?auto=format&fit=crop&w=1600&q=80",
-          "alt": "A floodlit stadium packed with spectators"
+          "url": "/showcase/hero-3.svg",
+          "alt": "A rugby pitch under floodlights, in maroon"
         },
-        "overlay": "secondary",
+        "overlay": "glass",
         "padding": "md",
         "width": "full-background"
       },
@@ -392,9 +488,7 @@
               ]
             },
             "layout": {
-              "arrange": "grid",
-              "perRow": "4",
-              "perRowNarrow": "2"
+              "arrange": "grid"
             },
             "style": {
               "look": "card",
@@ -406,11 +500,95 @@
       ]
     },
     {
+      "id": "39221f04-f0cc-401c-8566-320e258c8f2b",
+      "type": "section",
+      "props": {
+        "heading": "Same code, four themes",
+        "columns": "1",
+        "align": "center",
+        "background": "image",
+        "backgroundImage": {
+          "url": "/showcase/hero-1.svg",
+          "alt": "A rugby pitch under floodlights"
+        },
+        "overlay": "glass",
+        "padding": "md",
+        "width": "full-background"
+      },
+      "children": [
+        {
+          "id": "eaa0e4e0-594a-4dda-a3de-0b8d8177de08",
+          "type": "cards",
+          "props": {
+            "content": {
+              "from": "items",
+              "items": [
+                {
+                  "title": "Rugby Australia",
+                  "image": {
+                    "url": "/showcase/shots/rugby-australia.jpg",
+                    "alt": "The Rugby Australia home page"
+                  },
+                  "link": {
+                    "label": "Preview",
+                    "href": "https://rugby-site-manager.vercel.app/sites/rugby-australia"
+                  }
+                },
+                {
+                  "title": "Wallabies",
+                  "image": {
+                    "url": "/showcase/shots/wallabies.jpg",
+                    "alt": "The Wallabies home page"
+                  },
+                  "link": {
+                    "label": "Preview",
+                    "href": "https://rugby-site-manager.vercel.app/sites/wallabies"
+                  }
+                },
+                {
+                  "title": "Queensland Reds",
+                  "image": {
+                    "url": "/showcase/shots/reds.jpg",
+                    "alt": "The Queensland Reds home page"
+                  },
+                  "link": {
+                    "label": "Preview",
+                    "href": "https://rugby-site-manager.vercel.app/sites/reds"
+                  }
+                },
+                {
+                  "title": "NT Rugby",
+                  "image": {
+                    "url": "/showcase/shots/nt-rugby.jpg",
+                    "alt": "The NT Rugby home page"
+                  },
+                  "link": {
+                    "label": "Preview",
+                    "href": "https://rugby-site-manager.vercel.app/sites/reds"
+                  }
+                }
+              ]
+            },
+            "layout": {
+              "arrange": "grid",
+              "perRow": "2",
+              "perRowNarrow": "2"
+            },
+            "style": {
+              "look": "card",
+              "ratio": "wide",
+              "showLabel": false,
+              "showText": false,
+              "showButton": false
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "c290a214-a8df-48da-8a6f-83c57bd74e64",
       "type": "section",
       "props": {
-        "heading": "Adding a component",
-        "intro": "Three files. The form, picker and validation come for free.",
         "columns": "1",
         "align": "stretch",
         "background": "none",
@@ -434,11 +612,6 @@
                         "alt": "Define it, draw one item, register it"
                       },
                       "width": "wide"
-                    },
-                    {
-                      "kind": "quote",
-                      "text": "A new prop is optional or has a default, so stored pages stay valid.",
-                      "by": "README"
                     }
                   ]
                 }
@@ -455,105 +628,12 @@
       ]
     },
     {
-      "id": "39221f04-f0cc-401c-8566-320e258c8f2b",
-      "type": "section",
-      "props": {
-        "heading": "Same code, four themes",
-        "intro": "Colours, a heading font and a corner radius. Nothing else differs.",
-        "columns": "1-2",
-        "align": "center",
-        "background": "image",
-        "backgroundImage": {
-          "url": "/showcase/hero-1.svg",
-          "alt": "A rugby pitch under floodlights"
-        },
-        "overlay": "glass",
-        "padding": "md",
-        "width": "full-background"
-      },
-      "children": [
-        {
-          "id": "b946a13f-2be2-466d-9a61-ad71c1071a42",
-          "type": "text",
-          "props": {
-            "content": {
-              "from": "items",
-              "items": [
-                {
-                  "title": "Theme tokens",
-                  "text": "Each site’s tokens become CSS variables; every component reads them.",
-                  "link": {
-                    "label": "See the Wallabies",
-                    "href": "https://rugby-site-manager.vercel.app/sites/wallabies"
-                  }
-                }
-              ]
-            },
-            "layout": {
-              "arrange": "list"
-            },
-            "style": {
-              "variant": "plain"
-            }
-          }
-        },
-        {
-          "id": "eaa0e4e0-594a-4dda-a3de-0b8d8177de08",
-          "type": "photos",
-          "props": {
-            "content": {
-              "from": "items",
-              "items": [
-                {
-                  "title": "Rugby Australia",
-                  "image": {
-                    "url": "/showcase/shots/rugby-australia.jpg",
-                    "alt": "The Rugby Australia home page"
-                  }
-                },
-                {
-                  "title": "Wallabies",
-                  "image": {
-                    "url": "/showcase/shots/wallabies.jpg",
-                    "alt": "The Wallabies home page"
-                  }
-                },
-                {
-                  "title": "Queensland Reds",
-                  "image": {
-                    "url": "/showcase/shots/reds.jpg",
-                    "alt": "The Queensland Reds home page"
-                  }
-                },
-                {
-                  "title": "NT Rugby",
-                  "image": {
-                    "url": "/showcase/shots/nt-rugby.jpg",
-                    "alt": "The NT Rugby home page"
-                  }
-                }
-              ]
-            },
-            "layout": {
-              "arrange": "grid",
-              "perRow": "2",
-              "perRowNarrow": "2"
-            },
-            "style": {
-              "caption": true,
-              "captionAlign": "left"
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "58dc5f06-51d2-4006-816d-d219dc47d08d",
       "type": "section",
       "props": {
         "heading": "Data-driven blocks",
         "intro": "The same blocks, filled at render time: the site’s news, a mock fixtures API.",
-        "columns": "2-1",
+        "columns": "1",
         "align": "stretch",
         "background": "secondary",
         "padding": "md",
@@ -571,9 +651,9 @@
             },
             "layout": {
               "arrange": "carousel",
-              "indicator": "dots",
+              "indicator": "pill",
               "indicatorTheme": "none",
-              "indicatorPosition": "left"
+              "indicatorPosition": "center"
             },
             "style": {
               "look": "card",
@@ -593,7 +673,7 @@
               "limit": 2
             },
             "layout": {
-              "arrange": "list"
+              "arrange": "grid"
             },
             "style": {
               "showVenue": true
@@ -734,71 +814,11 @@
       ]
     },
     {
-      "id": "d18ea742-55de-4d25-b699-85eab8ec583a",
-      "type": "section",
-      "props": {
-        "heading": "Editor experience · 15%",
-        "intro": "Can a non-developer build a page alone?",
-        "columns": "2-1",
-        "align": "center",
-        "background": "secondary",
-        "padding": "md",
-        "width": "full-background"
-      },
-      "children": [
-        {
-          "id": "fac8acf6-9525-4246-9faa-52c040f905d7",
-          "type": "photos",
-          "props": {
-            "content": {
-              "from": "items",
-              "items": [
-                {
-                  "title": "Layers · live preview · a form from the schema",
-                  "image": {
-                    "url": "/showcase/shots/editor.jpg",
-                    "alt": "The page editor"
-                  }
-                }
-              ]
-            },
-            "layout": {
-              "arrange": "list"
-            },
-            "style": {
-              "caption": true,
-              "captionAlign": "left"
-            }
-          }
-        },
-        {
-          "id": "ce429f57-ef87-4405-a2c1-6acce1254196",
-          "type": "text",
-          "props": {
-            "content": {
-              "from": "items",
-              "items": [
-                {
-                  "text": "## Click what you see\n\nIts form opens.\n\n## Only what fits\n\nPickers hide what a block can’t use.\n\n## Safe to try\n\nUndo, drafts, restore any version."
-                }
-              ]
-            },
-            "layout": {
-              "arrange": "list"
-            },
-            "style": {
-              "variant": "plain"
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "baa6f364-c0c2-44d4-8996-135125f2808a",
       "type": "section",
       "props": {
         "heading": "All five stretch goals",
-        "intro": "Done after the must-haves, not instead of them.",
+        "intro": "Deploy, data-driven blocks, drag and preview, draft and publish, tests.",
         "columns": "1",
         "align": "stretch",
         "background": "image",
@@ -806,7 +826,6 @@
           "url": "/showcase/hero-3.svg",
           "alt": "A rugby pitch under floodlights, in maroon"
         },
-        "overlay": "glass",
         "padding": "md",
         "width": "full-background"
       },
@@ -819,8 +838,8 @@
               "from": "items",
               "items": [
                 {
-                  "title": "Deployed",
-                  "value": "Vercel"
+                  "title": "Vercel + MongoDB Atlas",
+                  "value": "Deploy"
                 },
                 {
                   "title": "Data-driven blocks",
@@ -832,21 +851,21 @@
                 },
                 {
                   "title": "Draft and publish",
-                  "value": "v1…v9"
+                  "value": "Version Control"
                 },
                 {
-                  "title": "Tests",
-                  "value": "229"
+                  "title": "27 files on the risky parts",
+                  "value": "Tests"
                 }
               ]
             },
             "layout": {
               "arrange": "grid",
-              "perRow": "5"
+              "perRow": "3"
             },
             "style": {
               "size": "m",
-              "align": "center"
+              "surface": "glass"
             }
           }
         }
@@ -856,8 +875,8 @@
       "id": "e370fbdd-2874-4572-89ae-b2b7cba89284",
       "type": "section",
       "props": {
-        "heading": "Trade-offs · 10% + 15%",
-        "intro": "Typed end to end, 73 small commits, and every decision written down with its cost.",
+        "heading": "Trade-offs",
+        "intro": "Typed end to end, 75 small commits. Each decision, and what it cost.",
         "columns": "1",
         "align": "stretch",
         "background": "secondary",
@@ -887,10 +906,6 @@
                 {
                   "title": "One document per page",
                   "text": "Portable. The cost: no shared Sections, last save wins."
-                },
-                {
-                  "title": "Next",
-                  "text": "Shared Sections, roles, version diff, image upload."
                 }
               ]
             },
@@ -901,50 +916,62 @@
               "indicatorPosition": "center"
             },
             "style": {
-              "variant": "quote"
+              "variant": "quote",
+              "surface": "primary"
             }
           }
         }
       ]
     },
     {
-      "id": "a7c176cf-0929-41ee-821e-88cb0534bb23",
+      "id": "3ac96b72-6055-4eb6-b445-edd42a4f65e7",
       "type": "section",
       "props": {
+        "heading": "What’s next",
+        "intro": "Not built yet. Each one has a plan in the design notes.",
         "columns": "1",
         "align": "stretch",
-        "background": "image",
-        "backgroundImage": {
-          "url": "https://images.unsplash.com/photo-1613425295165-dc4a15a98bbf?auto=format&fit=crop&w=1600&q=80",
-          "alt": "Junior players in black and red chasing a runner in blue"
-        },
-        "overlay": "secondary",
-        "padding": "lg",
+        "background": "none",
+        "padding": "md",
         "width": "full-background"
       },
       "children": [
         {
-          "id": "f17c061b-9792-4f55-942f-ab6e2eb309d4",
+          "id": "286dde5d-a1d3-492d-9bd3-e41836e973be",
           "type": "text",
           "props": {
             "content": {
               "from": "items",
               "items": [
                 {
-                  "title": "Now, live in the editor",
-                  "text": "Change this page, publish it, then restore it.",
-                  "link": {
-                    "label": "Open the editor",
-                    "href": "https://rugby-site-manager.vercel.app/manager/rugby-australia"
-                  }
+                  "title": "Shared Sections",
+                  "text": "Saved once per site, used on many pages, detach to make a copy."
+                },
+                {
+                  "title": "Sign-in and roles",
+                  "text": "The organisation’s SSO, with roles per site."
+                },
+                {
+                  "title": "Version diff",
+                  "text": "Compare two versions by component id."
+                },
+                {
+                  "title": "Image upload",
+                  "text": "Upload to storage, clean up what no page uses."
+                },
+                {
+                  "title": "Save conflicts",
+                  "text": "Reject a save made on a stale copy."
                 }
               ]
             },
             "layout": {
-              "arrange": "list"
+              "arrange": "grid",
+              "perRow": "3"
             },
             "style": {
-              "variant": "centered"
+              "variant": "story",
+              "surface": "glass"
             }
           }
         }

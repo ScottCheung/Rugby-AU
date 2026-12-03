@@ -54,7 +54,7 @@ export function RenderTree({
     // Inside a Section, each child is one of its grid cells. On the page,
     // a Section is a band across it and places its own content.
     return nested ? (
-      <div key={node.id} className="min-w-0">
+      <div key={node.id} className="section-cell min-w-0">
         {content}
       </div>
     ) : (

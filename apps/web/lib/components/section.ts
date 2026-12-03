@@ -35,21 +35,26 @@ export const sectionSchema = z.object({
       '1-1-1': 'three-column',
     },
   }),
-  // How the columns line up when they are not the same height.
+  // How the columns line up when they are not the same height. Fill also
+  // grows what is inside each column, so both end level: a list of cards
+  // shares the extra height, a photo fills its room (cropped, not stretched).
   align: z
-    .enum(['stretch', 'start', 'center', 'end'])
+    .enum(['stretch', 'fill', 'start', 'center', 'end'])
     .default('stretch')
     .meta({
       group: 'layout',
       label: 'Align columns',
+      hint: 'Fill: the blocks in each column grow so the columns start and end level.',
       optionLabels: {
         stretch: 'Stretch',
+        fill: 'Fill',
         start: 'Top',
         center: 'Middle',
         end: 'Bottom',
       },
       optionSketches: {
         stretch: 'align-stretch',
+        fill: 'align-fill',
         start: 'align-start',
         center: 'align-center',
         end: 'align-end',

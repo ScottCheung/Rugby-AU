@@ -3,6 +3,7 @@ import type { Layout } from '@/lib/components/blocks/layout';
 import type { ItemMark } from '@/lib/components/items';
 import { Carousel } from '../Carousel';
 import { RevealGroup, RevealItem } from '../Reveal';
+import { CentredGrid } from './CentredGrid';
 import { Slider } from './Slider';
 import { Wall } from './Wall';
 
@@ -72,10 +73,15 @@ export function Arrangement({
   let body: ReactNode;
   switch (layout.arrange) {
     case 'grid':
-      body = all(
-        'arrange-grid',
-        perRowAttrs(layout.perRow, layout.perRowNarrow),
-      );
+      // Auto per row: a short last row is centred (CentredGrid).
+      body =
+        layout.perRow || layout.perRowNarrow ? (
+          all('arrange-grid', perRowAttrs(layout.perRow, layout.perRowNarrow))
+        ) : (
+          <CentredGrid>
+            {cells.map((one, index) => cell(one, index))}
+          </CentredGrid>
+        );
       break;
     case 'list':
       body = all('arrange-list');
@@ -130,13 +136,13 @@ export function Arrangement({
   return animate ? (
     <RevealGroup
       look={layout.arrange}
-      className="@container min-w-0"
+      className="arrange-root @container min-w-0"
       style={vars}
     >
       {body}
     </RevealGroup>
   ) : (
-    <div className="@container min-w-0" style={vars}>
+    <div className="arrange-root @container min-w-0" style={vars}>
       {body}
     </div>
   );

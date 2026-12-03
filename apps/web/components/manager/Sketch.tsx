@@ -266,6 +266,26 @@ const alignSketch = (
 
 const sketches: Record<string, ReactNode> = {
   'align-stretch': alignSketch('stretch'),
+  // Fill: a tall photo beside a list whose items share the full height.
+  'align-fill': (
+    <>
+      <rect
+        x={4}
+        y={4}
+        width={52}
+        height={32}
+        rx={2}
+        fill="none"
+        stroke="currentColor"
+        strokeDasharray="2 2"
+        opacity={0.35}
+      />
+      <rect x={8} y={4} width={20} height={32} rx={1.5} opacity={0.35} />
+      <rect x={32} y={4} width={20} height={9} rx={1.5} opacity={0.6} />
+      <rect x={32} y={15.5} width={20} height={9} rx={1.5} opacity={0.6} />
+      <rect x={32} y={27} width={20} height={9} rx={1.5} opacity={0.6} />
+    </>
+  ),
   'align-start': alignSketch('start'),
   'align-center': alignSketch('center'),
   'align-end': alignSketch('end'),

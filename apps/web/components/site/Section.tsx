@@ -27,7 +27,7 @@ type Props = PropsOf<'section'> &
  */
 
 /** Surface: colour only, resolved from the site's theme tokens. */
-const surfaces: Record<Props['background'], string> = {
+export const surfaces: Record<Props['background'], string> = {
   none: '',
   primary: 'surface-strong bg-brand text-brand-contrast',
   secondary: 'bg-surface-light',
@@ -110,6 +110,7 @@ const paddings = {
 
 const aligns: Record<Props['align'], string> = {
   stretch: 'items-stretch',
+  fill: 'items-stretch',
   start: 'items-start',
   center: 'items-center',
   end: 'items-end',
@@ -167,6 +168,8 @@ export function Section({
   const body = (
     <div
       className={`gap-site-md ${layouts[columns]} ${aligns[align]}`}
+      // Fill: the blocks grow to their column's height (arrangements.css).
+      data-fill={align === 'fill' ? '' : undefined}
       // A strip of cards in a one-column Section may reach the screen edges.
       data-bleed={
         nested || columns !== '1'

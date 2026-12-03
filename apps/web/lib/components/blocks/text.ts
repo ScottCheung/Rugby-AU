@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { defineBlock } from './defineBlock';
+import { surfaceSchema } from './surface';
 import { optional, required } from './roles';
 
 /** Paragraphs with an optional heading and button. */
@@ -36,6 +37,7 @@ export const text = defineBlock({
         story: 'text-story',
       },
     }),
+    surface: surfaceSchema,
   }),
   defaults: {
     layout: { arrange: 'list' },

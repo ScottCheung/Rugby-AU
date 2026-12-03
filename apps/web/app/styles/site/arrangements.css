@@ -24,6 +24,11 @@
     minmax(min(var(--cell-min, 15rem), 100%), 1fr)
   );
 }
+/* Auto per row: CentredGrid nudges a short last row to the middle. */
+.arrange-grid[data-centred] > [data-last-row] {
+  position: relative;
+  left: var(--row-shift, 0px);
+}
 /* Per row chosen by the editor: narrow containers use the phone count. */
 .arrange-grid[data-per-row] {
   grid-template-columns: repeat(var(--per-row-narrow, 1), minmax(0, 1fr));
@@ -214,4 +219,44 @@
   .carousel-track {
     scroll-snap-type: x mandatory;
   }
+}
+
+/*
+ * A Section's "Fill" alignment (components/site/Section.tsx, [data-fill]):
+ * each column's block grows to the column's height, so columns end level.
+ * A list or grid shares the extra height among its cells; a photo fills
+ * its room, cropped (object-fit), never stretched. A block is the cell's
+ * child, or its grandchild under the editor's display:contents wrapper.
+ */
+[data-fill] > .section-cell {
+  display: flex;
+  flex-direction: column;
+}
+[data-fill] > .section-cell > .arrange-root,
+[data-fill] > .section-cell > [data-component-id] > .arrange-root {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+[data-fill]
+  .arrange-root
+  > :is(.arrange-list, .arrange-grid, .arrange-featured) {
+  flex: 1 1 auto;
+}
+[data-fill] .arrange-root > .arrange-list > .arrange-cell {
+  flex: 1 1 auto;
+}
+[data-fill] .arrange-cell .photo-frame {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+[data-fill] .arrange-cell .photo-frame > * {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+[data-fill] .arrange-cell .photo-frame img {
+  flex: 1 1 auto;
+  object-fit: cover;
 }
