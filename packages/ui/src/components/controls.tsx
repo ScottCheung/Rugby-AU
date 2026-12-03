@@ -23,19 +23,95 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(f
   return <button ref={ref} className={`sc-ui-icon-button${className ? ` ${className}` : ''}`} data-variant={variant} aria-label={label} title={label} {...props}>{children}</button>;
 });
 
-export interface FieldProps extends React.HTMLAttributes<HTMLDivElement> { label?: string; hint?: string; error?: string; required?: boolean; }
+export interface FieldProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
+  label?: string; hint?: string; error?: string; required?: boolean;
+  /** The control, or a function given the id and description to put on it (when it is wrapped). */
+  children: React.ReactNode | ((control: { id: string; 'aria-describedby'?: string }) => React.ReactNode);
+}
 function Field({ label, hint, error, required, children, className, ...props }: FieldProps) {
   const id = React.useId();
   const describedBy = [hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined;
-  const child = React.isValidElement<{ id?: string; 'aria-describedby'?: string }>(children)
-    ? React.cloneElement(children, { id: children.props.id ?? id, 'aria-describedby': [children.props['aria-describedby'], describedBy].filter(Boolean).join(' ') || undefined })
-    : children;
+  const child = typeof children === 'function'
+    ? children({ id, 'aria-describedby': describedBy })
+    : React.isValidElement<{ id?: string; 'aria-describedby'?: string }>(children)
+      ? React.cloneElement(children, { id: children.props.id ?? id, 'aria-describedby': [children.props['aria-describedby'], describedBy].filter(Boolean).join(' ') || undefined })
+      : children;
   return <div className={`sc-ui-field${className ? ` ${className}` : ''}`} {...props}>{label && <label className="sc-ui-field-label" htmlFor={id}>{label}{required && <span aria-hidden="true"> *</span>}</label>}{child}{hint && <span id={`${id}-hint`} className="sc-ui-field-hint">{hint}</span>}{error && <span id={`${id}-error`} className="sc-ui-error" role="alert">{error}</span>}</div>;
 }
-export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> { label?: string; hint?: string; error?: string; }
-export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input({ label, hint, error, required, className, ...props }, ref) {
-  const input = <input ref={ref} className={`sc-ui-input${className ? ` ${className}` : ''}`} required={required} aria-invalid={Boolean(error) || undefined} {...props} />;
-  return label || hint || error ? <Field label={label} hint={hint} error={error} required={required}>{input}</Field> : input;
+export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  label?: string; hint?: string; error?: string;
+  /**
+   * A button at the end of the field: paste while it is empty, clear once
+   * it has a value. On by default for text-like fields; off for numbers,
+   * dates, colours and passwords, and while disabled or read-only.
+   */
+  actions?: boolean;
+}
+
+/** Types that hold free text, where paste and clear make sense. */
+const textTypes = new Set(['text', 'search', 'url', 'email', 'tel']);
+
+const PasteIcon = () => <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /><path d="M16 4h2a2 2 0 0 1 2 2v4" /><path d="M21 14H11" /><path d="m15 10-4 4 4 4" /></svg>;
+const ClearIcon = () => <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>;
+
+/** Set an input's value as if typed, so React's onChange runs. */
+function setNativeValue(input: HTMLInputElement, value: string) {
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(input, value);
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input({ label, hint, error, required, className, actions, type, onChange, ...props }, ref) {
+  const inner = React.useRef<HTMLInputElement | null>(null);
+  const setRef = (node: HTMLInputElement | null) => {
+    inner.current = node;
+    if (typeof ref === 'function') ref(node); else if (ref) ref.current = node;
+  };
+  // The value, whether the caller controls it or not.
+  const [uncontrolled, setUncontrolled] = React.useState(String(props.defaultValue ?? ''));
+  const value = props.value !== undefined ? String(props.value ?? '') : uncontrolled;
+  const enabled = (actions ?? textTypes.has(type ?? 'text')) && !props.disabled && !props.readOnly;
+
+  const clear = () => {
+    if (!inner.current) return;
+    setNativeValue(inner.current, '');
+    inner.current.focus();
+  };
+  const paste = async () => {
+    if (!inner.current) return;
+    // Focused first: if the browser refuses the clipboard, Cmd/Ctrl+V still works.
+    inner.current.focus();
+    if (!navigator.clipboard?.readText) return;
+    try {
+      const text = await navigator.clipboard.readText();
+      if (!text) return;
+      setNativeValue(inner.current, inner.current.maxLength > 0 ? text.slice(0, inner.current.maxLength) : text);
+      inner.current.focus();
+    } catch {
+      // The browser may refuse clipboard access; typing still works.
+    }
+  };
+
+  const control = (extra?: { id: string; 'aria-describedby'?: string }) => {
+    const input = <input ref={setRef} type={type} className={`sc-ui-input${className ? ` ${className}` : ''}`} required={required} aria-invalid={Boolean(error) || undefined}
+      {...props} {...extra}
+      aria-describedby={[props['aria-describedby'], extra?.['aria-describedby']].filter(Boolean).join(' ') || undefined}
+      onChange={(event) => { if (props.value === undefined) setUncontrolled(event.target.value); onChange?.(event); }} />;
+    if (!enabled) return input;
+    // Always the same wrapper, empty or not, so typing never remounts the input.
+    return <span className="sc-ui-input-wrap">
+      {input}
+      <button type="button" className="sc-ui-input-action" tabIndex={-1}
+        aria-label={value ? 'Clear' : 'Paste'} title={value ? 'Clear' : 'Paste'}
+        // Keep the focus in the field.
+        onMouseDown={(event) => event.preventDefault()}
+        onClick={value ? clear : () => void paste()}>
+        {value ? <ClearIcon /> : <PasteIcon />}
+      </button>
+    </span>;
+  };
+  return label || hint || error
+    ? <Field label={label} hint={hint} error={error} required={required}>{(extra) => control({ ...extra, id: props.id ?? extra.id })}</Field>
+    : control(props.id ? { id: props.id } : undefined);
 });
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> { label?: string; hint?: string; error?: string; }
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea({ label, hint, error, required, className, ...props }, ref) {

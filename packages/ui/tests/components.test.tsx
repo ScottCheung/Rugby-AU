@@ -1,3 +1,4 @@
+import * as React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ThemeProvider } from '../src/index.js';
@@ -15,6 +16,30 @@ describe('public UI components', () => {
     render(<Input label="Email" type="email" error="Enter a valid email" />);
     expect(screen.getByLabelText('Email')).toHaveAttribute('aria-invalid', 'true');
     expect(screen.getByRole('alert')).toHaveTextContent('Enter a valid email');
+  });
+
+  it('offers paste while empty and clear once filled, keeping the same input', async () => {
+    const onChange = vi.fn();
+    Object.assign(navigator, { clipboard: { readText: vi.fn().mockResolvedValue('Wallabies') } });
+    function Controlled() {
+      const [value, setValue] = React.useState('');
+      return <Input label="Team" value={value} onChange={(event) => { onChange(event.target.value); setValue(event.target.value); }} />;
+    }
+    render(<Controlled />);
+    const input = screen.getByLabelText('Team');
+    fireEvent.click(screen.getByRole('button', { name: 'Paste' }));
+    await screen.findByRole('button', { name: 'Clear' });
+    expect(input).toHaveValue('Wallabies');
+    expect(onChange).toHaveBeenLastCalledWith('Wallabies');
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    expect(screen.getByLabelText('Team')).toBe(input);
+    expect(input).toHaveValue('');
+    expect(screen.getByRole('button', { name: 'Paste' })).toBeInTheDocument();
+  });
+
+  it('has no paste or clear on numbers and passwords', () => {
+    render(<><Input aria-label="Age" type="number" /><Input aria-label="Secret" type="password" /></>);
+    expect(screen.queryByRole('button')).toBeNull();
   });
 
   it('supports native select changes', () => {

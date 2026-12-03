@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { createPortal } from 'react-dom';
 
 interface OverlayProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   open: boolean;
@@ -16,12 +17,22 @@ function useEscape(open: boolean, onClose: () => void) {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
 }
+/**
+ * Draws an overlay at the top of its theme (the nearest .sc-ui-theme, else
+ * <body>), not where it is used: an ancestor with a mask, transform, filter
+ * or overflow would otherwise clip or trap even a fixed backdrop. A hidden
+ * marker stays in place to find that theme.
+ */
+function OverlayPortal({ children }: { children: React.ReactNode }) {
+  const [target, setTarget] = React.useState<Element | null>(null);
+  return <><span hidden ref={node => { const next = node ? node.closest('.sc-ui-theme') ?? node.ownerDocument.body : null; setTarget(current => current === next || !node ? current : next); }}/>{target && createPortal(children, target)}</>;
+}
 export function Dialog({ open, onOpenChange, title, description, children, className, closeOnOutsideClick = true, ...props }: OverlayProps) {
   const titleId = React.useId();
   const close = React.useCallback(() => onOpenChange(false), [onOpenChange]);
   useEscape(open, close);
   if (!open) return null;
-  return <div className="sc-ui-dialog-backdrop" onMouseDown={event => { if (closeOnOutsideClick && event.target === event.currentTarget) close(); }}><div role="dialog" aria-modal="true" aria-labelledby={title ? titleId : undefined} className={`sc-ui-dialog${className ? ` ${className}` : ''}`} {...props}>{title && <h2 id={titleId} className="sc-ui-dialog-title">{title}</h2>}{description && <p>{description}</p>}{children}</div></div>;
+  return <OverlayPortal><div className="sc-ui-dialog-backdrop" onMouseDown={event => { if (closeOnOutsideClick && event.target === event.currentTarget) close(); }}><div role="dialog" aria-modal="true" aria-labelledby={title ? titleId : undefined} className={`sc-ui-dialog${className ? ` ${className}` : ''}`} {...props}>{title && <h2 id={titleId} className="sc-ui-dialog-title">{title}</h2>}{description && <p>{description}</p>}{children}</div></div></OverlayPortal>;
 }
 export const Modal = Dialog;
 export interface DrawerProps extends OverlayProps { side?: 'left'|'right'; }
@@ -30,7 +41,7 @@ export function Drawer({ open, onOpenChange, title, description, children, class
   const close = React.useCallback(() => onOpenChange(false), [onOpenChange]);
   useEscape(open, close);
   if (!open) return null;
-  return <><div className="sc-ui-drawer-backdrop" onMouseDown={event => { if (closeOnOutsideClick && event.target === event.currentTarget) close(); }}/><section role="dialog" aria-modal="true" aria-labelledby={title ? titleId : undefined} className={`sc-ui-drawer${className ? ` ${className}` : ''}`} data-side={side} {...props}>{title && <h2 id={titleId} className="sc-ui-dialog-title">{title}</h2>}{description && <p>{description}</p>}{children}</section></>;
+  return <OverlayPortal><div className="sc-ui-drawer-backdrop" onMouseDown={event => { if (closeOnOutsideClick && event.target === event.currentTarget) close(); }}/><section role="dialog" aria-modal="true" aria-labelledby={title ? titleId : undefined} className={`sc-ui-drawer${className ? ` ${className}` : ''}`} data-side={side} {...props}>{title && <h2 id={titleId} className="sc-ui-dialog-title">{title}</h2>}{description && <p>{description}</p>}{children}</section></OverlayPortal>;
 }
 export interface ToastOptions { title: string; description?: string; tone?: 'default'|'success'|'danger'; duration?: number; }
 interface ToastRecord extends ToastOptions { id: number; }

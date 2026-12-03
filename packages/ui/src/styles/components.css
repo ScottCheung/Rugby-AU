@@ -52,22 +52,28 @@
   background-image: linear-gradient(45deg, transparent 50%, var(--ui-muted) 50%), linear-gradient(135deg, var(--ui-muted) 50%, transparent 50%);
   background-position: calc(100% - 1.2rem) 52%, calc(100% - 0.9rem) 52%; background-size: 0.3rem 0.3rem; background-repeat: no-repeat; }
 .sc-ui-textarea { min-height: 6rem; padding: 0.75rem 1rem; border-radius: var(--ui-radius-md); resize: vertical; font-size: 0.875rem; line-height: 1.5; }
-.sc-ui-input:hover, .sc-ui-select:hover, .sc-ui-textarea:hover { border-color: color-mix(in oklch, var(--ui-primary), transparent 50%); }
+/* No border at rest or on hover: the tint deepens; the border is for focus (and errors). */
+.sc-ui-input:hover, .sc-ui-select:hover, .sc-ui-textarea:hover { background-color: color-mix(in oklch, var(--ui-glass), var(--ui-fg) 4%); }
 .sc-ui-input:focus, .sc-ui-select:focus, .sc-ui-textarea:focus { border-color: var(--ui-primary); background-color: var(--ui-surface); }
 .sc-ui-input[aria-invalid='true'], .sc-ui-select[aria-invalid='true'], .sc-ui-textarea[aria-invalid='true'] { border-color: var(--ui-danger); }
 .sc-ui-input::placeholder, .sc-ui-textarea::placeholder { color: var(--ui-faint); }
+/* Paste (empty) or clear (filled), at the end of a text field. */
+.sc-ui-input-wrap { position: relative; display: block; width: 100%; }
+.sc-ui-input-wrap > .sc-ui-input { padding-right: 2.75rem; }
+.sc-ui-input-action { position: absolute; top: 50%; right: 0.4rem; transform: translateY(-50%); display: inline-grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: var(--ui-radius-pill); color: var(--ui-faint); background: transparent; cursor: pointer; transition: color 0.15s, background-color 0.15s; }
+.sc-ui-input-action:hover { color: var(--ui-primary); background: var(--ui-primary-soft); }
 
 .sc-ui-check-label, .sc-ui-radio-label { display: inline-flex; align-items: center; gap: 0.55rem; cursor: pointer; font-size: 0.875rem; }
 .sc-ui-check-input, .sc-ui-radio-input { accent-color: var(--ui-primary); width: 1rem; height: 1rem; }
 .sc-ui-switch { position: relative; display: inline-flex; width: 2.6rem; height: 1.5rem; }
 .sc-ui-switch-input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
 .sc-ui-switch-track { width: 100%; border-radius: var(--ui-radius-pill); background: var(--ui-muted-surface); transition: background 0.2s; }
-.sc-ui-switch-thumb { position: absolute; left: 0.18rem; top: 0.18rem; width: 1.14rem; height: 1.14rem; border-radius: 50%; background: #fff; box-shadow: var(--ui-shadow-sm); transition: transform 0.2s; pointer-events: none; }
+.sc-ui-switch-thumb { position: absolute; left: 0.18rem; top: 0.18rem; width: 1.14rem; height: 1.14rem; border-radius: 50%; background: #fff; transition: transform 0.2s; pointer-events: none; }
 .sc-ui-switch-input:checked + .sc-ui-switch-track { background: var(--ui-primary-gradient); }
 .sc-ui-switch-input:checked ~ .sc-ui-switch-thumb { transform: translateX(1.1rem); }
 
 /* Surfaces */
-.sc-ui-card { color: var(--ui-fg); background: var(--ui-surface); border: 1px solid transparent; border-radius: var(--ui-radius-lg); padding: var(--ui-space-6); }
+.sc-ui-card { color: var(--ui-fg); background: var(--ui-surface); border-radius: var(--ui-radius-lg); padding: var(--ui-space-6); }
 @media (min-width: 1024px) { .sc-ui-card { border-radius: var(--ui-radius-xl); } }
 .sc-ui-badge { display: inline-flex; align-items: center; gap: 0.3rem; border-radius: var(--ui-radius-pill); padding: 0.2rem 0.65rem; font-size: 0.75rem; line-height: 1.35; font-weight: 600; color: var(--ui-primary); background: var(--ui-primary-soft); }
 .sc-ui-badge[data-tone='neutral'] { color: var(--ui-muted); background: var(--ui-bg-secondary); }
@@ -85,7 +91,7 @@
 /* Overlays */
 .sc-ui-dialog-backdrop, .sc-ui-drawer-backdrop { position: fixed; inset: 0; z-index: 1000; background: rgb(15 23 42 / 0.35); backdrop-filter: blur(6px); }
 .sc-ui-dialog-backdrop { display: grid; place-items: center; padding: 1rem; }
-.sc-ui-dialog, .sc-ui-drawer { color: var(--ui-fg); background: var(--ui-surface); border-radius: var(--ui-radius-xl); box-shadow: var(--ui-shadow-md); }
+.sc-ui-dialog, .sc-ui-drawer { color: var(--ui-fg); background: var(--ui-surface); border-radius: var(--ui-radius-xl); }
 .sc-ui-dialog { width: min(32rem, 100%); max-height: min(85dvh, 48rem); overflow: auto; padding: 1.5rem; animation: sc-ui-pop 0.18s ease-out; }
 .sc-ui-dialog > p { color: var(--ui-muted); font-size: 0.875rem; margin: 0 0 1rem; }
 .sc-ui-dialog-title { margin: 0 0 0.5rem; font-size: 1.125rem; font-weight: 700; }
@@ -99,15 +105,19 @@
 .sc-ui-popover > summary { list-style: none; cursor: pointer; }
 .sc-ui-popover > summary::-webkit-details-marker { display: none; }
 .sc-ui-popover:not([open]) > .sc-ui-popover-panel { display: none; }
-.sc-ui-popover-panel { position: absolute; z-index: 20; top: calc(100% + 0.4rem); left: 0; min-width: 12rem; padding: 0.75rem; color: var(--ui-fg); background: var(--ui-surface); border-radius: var(--ui-radius-md); box-shadow: var(--ui-shadow-md); }
+.sc-ui-popover-panel { position: absolute; z-index: 20; top: calc(100% + 0.4rem); left: 0; min-width: 12rem; padding: 0.75rem; color: var(--ui-fg); background: var(--ui-bg-secondary); border-radius: var(--ui-radius-md); }
 .sc-ui-tooltip { position: relative; }
 .sc-ui-tooltip:hover::after, .sc-ui-tooltip:focus-visible::after { content: attr(data-tooltip); position: absolute; z-index: 50; left: 50%; bottom: calc(100% + 0.5rem); transform: translateX(-50%); width: max-content; max-width: 16rem; padding: 0.35rem 0.6rem; border-radius: var(--ui-radius-pill); color: #fff; background: #0f172a; font-size: 0.75rem; font-weight: 500; pointer-events: none; }
 
 .sc-ui-toast-region { position: fixed; z-index: 1200; right: 1rem; bottom: 1rem; display: grid; gap: 0.5rem; width: min(24rem, calc(100vw - 2rem)); }
-.sc-ui-toast { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1.1rem; border-radius: var(--ui-radius-lg); color: var(--ui-fg); background: var(--ui-surface-raised); box-shadow: var(--ui-shadow-md); border-left: 4px solid var(--ui-primary); font-size: 0.875rem; animation: sc-ui-pop 0.18s ease-out; }
-.sc-ui-toast[data-tone='success'] { border-left-color: var(--ui-success); }
-.sc-ui-toast[data-tone='danger'] { border-left-color: var(--ui-danger); }
-.sc-ui-toast button { border: 0; background: transparent; color: var(--ui-muted); font-size: 1.1rem; cursor: pointer; }
+/* Toasts float over anything, so they stand out by colour (inverted), not a shadow. */
+.sc-ui-toast { --sc-toast-tone: var(--ui-primary); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1.1rem; border-radius: var(--ui-radius-lg); color: #f8fafc; background: #0f172a; font-size: 0.875rem; animation: sc-ui-pop 0.18s ease-out; }
+.sc-ui-toast::before { content: ''; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--sc-toast-tone); }
+.sc-ui-toast > :first-child { flex: 1; min-width: 0; }
+.sc-ui-toast[data-tone='success'] { --sc-toast-tone: oklch(0.78 0.17 150); }
+.sc-ui-toast[data-tone='danger'] { --sc-toast-tone: oklch(0.7 0.2 25); }
+.sc-ui-toast button { border: 0; background: transparent; color: rgb(248 250 252 / 0.6); font-size: 1.1rem; cursor: pointer; }
+.sc-ui-toast button:hover { color: #f8fafc; }
 
 .sc-ui-skeleton { display: block; min-height: 1rem; border-radius: var(--ui-radius-sm); background: linear-gradient(90deg, var(--ui-muted-surface), var(--ui-bg-secondary), var(--ui-muted-surface)); background-size: 200% 100%; animation: sc-ui-shimmer 1.4s linear infinite; }
 @keyframes sc-ui-shimmer { to { background-position: -200% 0; } }
@@ -144,7 +154,7 @@
 /* Tree item: one row of an outline. Actions appear on hover, focus or selection. */
 .sc-ui-tree-item { display: flex; align-items: center; gap: 0.25rem; min-height: 2.5rem; padding-right: 0.25rem; border-radius: var(--ui-radius-md); color: var(--ui-fg); transition: background-color 0.15s; }
 .sc-ui-tree-item:hover { background: var(--ui-glass); }
-.sc-ui-tree-item[data-selected] { background: var(--ui-primary-soft); box-shadow: inset 2px 0 0 var(--ui-primary); }
+.sc-ui-tree-item[data-selected] { background: var(--ui-primary-soft); }
 .sc-ui-tree-item-main { display: flex; flex: 1; min-width: 0; align-items: center; gap: 0.5rem; padding: 0.35rem 0.25rem; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .sc-ui-tree-item-main:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; border-radius: var(--ui-radius-sm); }
 .sc-ui-tree-item-icon { display: grid; place-items: center; flex-shrink: 0; color: var(--ui-muted); }
@@ -160,8 +170,8 @@
 .sc-ui-tree-item-actions .sc-ui-icon-button svg { width: 0.875rem; height: 0.875rem; }
 
 /* Collapsible: a summary row that expands to show its body. */
-.sc-ui-collapsible { border: 1px solid var(--ui-border); border-radius: var(--ui-radius-md); background: var(--ui-surface); }
-.sc-ui-collapsible[data-invalid] { border-color: var(--ui-danger); }
+.sc-ui-collapsible { border-radius: var(--ui-radius-md); background: var(--ui-glass); }
+.sc-ui-collapsible[data-invalid] { background: color-mix(in oklch, var(--ui-danger), transparent 90%); }
 .sc-ui-collapsible-header { display: flex; align-items: center; gap: 0.25rem; padding-right: 0.35rem; }
 .sc-ui-collapsible-trigger { display: flex; flex: 1; min-width: 0; align-items: center; gap: 0.5rem; padding: 0.6rem 0.75rem; border: 0; background: transparent; color: var(--ui-fg); font: inherit; font-size: 0.875rem; font-weight: 600; text-align: left; cursor: pointer; }
 .sc-ui-collapsible-trigger:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -2px; border-radius: var(--ui-radius-md); }
