@@ -389,7 +389,9 @@ export function Inspector({
       <div
         ref={fadeRef}
         style={fadeStyle}
-        className={`min-h-0 flex-1 overflow-y-auto p-4 ${fadeClass}`}
+        // pb-28: room to scroll the last field clear of the editor's
+        // floating toolbar, which can sit over the panel when it stacks.
+        className={`min-h-0 flex-1 overflow-y-auto p-4 pb-28 ${fadeClass}`}
       >
         <div className={wide ? 'mx-auto max-w-3xl' : undefined}>
           {/* Problems with the component itself rather than one field. */}

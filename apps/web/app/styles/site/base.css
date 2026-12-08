@@ -46,6 +46,36 @@
 }
 
 /*
+ * A button's look (data-look, from its block's Button style option,
+ * lib/components/blocks/button.ts). Auto sets no data-look: the button is
+ * solid and follows the surface, above. The other looks take the text
+ * colour around the button (`currentColor`), so they read on any surface,
+ * in a card or on a hero. Unlayered, so they win over the utilities.
+ */
+.site-button[data-look='outline'] {
+  background-color: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.site-button[data-look='soft'] {
+  background-color: color-mix(in oklch, currentColor 12%, transparent);
+  color: inherit;
+}
+.site-button[data-look='soft']:hover {
+  background-color: color-mix(in oklch, currentColor 20%, transparent);
+}
+/* Text: just the label and its chevron, lined up with the text. */
+.site-button[data-look='text'] {
+  background-color: transparent;
+  color: inherit;
+  padding-inline: 0;
+}
+.site-button[data-look='text']:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/*
  * A contained Section with a background is a panel. The panel pads its
  * sides so text does not touch the colour's edge. On the page it also
  * reaches out by that same amount, so its content stays on the page

@@ -264,6 +264,50 @@ const alignSketch = (
   );
 };
 
+/**
+ * A Section's button look: a line of text above, the button under it.
+ * Auto is solid with a lit label, Outline a ring, Soft a faint tint, Text
+ * just the label and its chevron.
+ */
+const buttonSketch = (
+  look: 'auto' | 'outline' | 'soft' | 'text',
+): ReactNode => {
+  const box = { x: 14, y: 20, width: 32, height: 11, rx: 3 };
+  const label = look === 'text' ? { x: 14, w: 18 } : { x: 19, w: 16 };
+  const chevron = `M${label.x + label.w + 3} 23.5 l2.5 2 l-2.5 2`;
+  const ink = look === 'auto' ? inkOn : { fill: 'currentColor' };
+  return (
+    <>
+      {line(14, 11, 32)}
+      {look === 'auto' && <rect {...box} />}
+      {look === 'soft' && <rect {...box} opacity={0.22} />}
+      {look === 'outline' && (
+        <rect
+          {...box}
+          x={box.x + 0.75}
+          y={box.y + 0.75}
+          width={box.width - 1.5}
+          height={box.height - 1.5}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.5}
+        />
+      )}
+      <g style={ink}>
+        <rect x={label.x} y={24.5} width={label.w} height={2} rx={1} />
+      </g>
+      <path
+        d={chevron}
+        fill="none"
+        stroke={look === 'auto' ? 'var(--sketch-ink, white)' : 'currentColor'}
+        strokeWidth={1.2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </>
+  );
+};
+
 const sketches: Record<string, ReactNode> = {
   'align-stretch': alignSketch('stretch'),
   // Fill: a tall photo beside a list whose items share the full height.
@@ -307,6 +351,11 @@ const sketches: Record<string, ReactNode> = {
   'veil-glass': veilSketch('glass'),
   'veil-none': veilSketch('none'),
   'veil-blur': veilSketch('blur'),
+  // Section buttons (lib/components/section.ts).
+  'button-auto': buttonSketch('auto'),
+  'button-outline': buttonSketch('outline'),
+  'button-soft': buttonSketch('soft'),
+  'button-text': buttonSketch('text'),
   'pad-none': padSketch(0),
   'pad-sm': padSketch(4),
   'pad-md': padSketch(8),

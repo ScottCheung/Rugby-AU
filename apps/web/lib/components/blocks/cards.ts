@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { buttonStyleSchema } from './button';
 import { defineBlock } from './defineBlock';
 import { optional, required } from './roles';
 
@@ -41,19 +42,17 @@ export const cards = defineBlock({
           always: 'Everything, all the time',
         },
       }),
-    showLabel: z
-      .boolean()
-      .optional()
-      .meta({
-        label: 'Show the label',
-        hint: 'The category and date line.',
-        onByDefault: true,
-      }),
+    showLabel: z.boolean().optional().meta({
+      label: 'Show the label',
+      hint: 'The category and date line.',
+      onByDefault: true,
+    }),
     showText: z.boolean().meta({ label: 'Show the text' }),
     showButton: z
       .boolean()
       .optional()
       .meta({ label: 'Show the button', onByDefault: true }),
+    button: buttonStyleSchema,
   }),
   defaults: {
     layout: { arrange: 'grid' },

@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import type { ReactNode } from 'react';
+import type { ButtonLook } from '@/lib/components/blocks/button';
 
 const variants = {
   // Colours from the surface it sits on (app/styles/site/base.css), so it
@@ -17,11 +18,18 @@ export function Button({
   href,
   children,
   variant = 'primary',
+  look = 'auto',
   stretched = false,
 }: {
   href: string;
   children: ReactNode;
   variant?: keyof typeof variants;
+  /**
+   * A primary button's look, from its block's Button style option
+   * (lib/components/blocks/button.ts). Auto: solid, coloured by the
+   * surface around it (app/styles/site/base.css).
+   */
+  look?: ButtonLook;
   /**
    * Make the link cover its nearest positioned ancestor, so a whole card is
    * clickable while the page still has one link per card.
@@ -31,6 +39,7 @@ export function Button({
   return (
     <a
       href={href}
+      data-look={variant === 'primary' && look !== 'auto' ? look : undefined}
       className={`inline-flex items-center gap-2 rounded-site px-4 py-2 text-sm font-semibold transition ${variants[variant]} ${
         stretched ? 'stretched-link' : ''
       }`}

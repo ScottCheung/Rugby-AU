@@ -72,7 +72,11 @@ export function HeroItem({ item, style, index, siteSlug }: ItemProps<'hero'>) {
               {item.text}
             </p>
           )}
-          {item.link && href && <Button href={href}>{item.link.label}</Button>}
+          {item.link && href && (
+            <Button href={href} look={style.button}>
+              {item.link.label}
+            </Button>
+          )}
         </div>
       </div>
     </div>

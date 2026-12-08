@@ -33,7 +33,9 @@ export function TextItem({ item, style, siteSlug }: ItemProps<'text'>) {
   const href = item.link && resolveHref(item.link.href, siteSlug);
   const action = item.link && href && (
     <div className="pt-1">
-      <Button href={href}>{item.link.label}</Button>
+      <Button href={href} look={style.button}>
+        {item.link.label}
+      </Button>
     </div>
   );
 

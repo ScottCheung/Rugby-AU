@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { defineBlock } from './defineBlock';
+import { buttonStyleSchema } from './button';
 import { surfaceSchema } from './surface';
 import { optional, required } from './roles';
 
@@ -38,6 +39,7 @@ export const text = defineBlock({
       },
     }),
     surface: surfaceSchema,
+    button: buttonStyleSchema,
   }),
   defaults: {
     layout: { arrange: 'list' },

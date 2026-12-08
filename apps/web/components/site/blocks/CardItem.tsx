@@ -23,7 +23,7 @@ export function CardItem({ item, style, siteSlug }: ItemProps<'cards'>) {
     // mt-auto keeps buttons on one line across a row of cards; the button
     // sits in the bottom-right corner, out of the text's way.
     <div className="mt-auto flex w-full justify-end pt-2">
-      <Button href={href} stretched>
+      <Button href={href} look={style.button} stretched>
         {item.link.label}
       </Button>
     </div>

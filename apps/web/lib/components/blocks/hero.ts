@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { buttonStyleSchema } from './button';
 import { defineBlock } from './defineBlock';
 import { optional, required } from './roles';
 
@@ -21,6 +22,7 @@ export const hero = defineBlock({
       label: 'Height',
       optionLabels: { short: 'Banner', tall: 'Tall' },
     }),
+    button: buttonStyleSchema,
   }),
   defaults: {
     layout: { arrange: 'slider' },
